@@ -1,0 +1,37 @@
+.kpi-card {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+}
+
+.acad-interpretation {
+  margin-top: 0.95rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(to right, rgba(37, 99, 235, 0.07), rgba(79, 70, 229, 0.03));
+  border-left: 4px solid #2563eb;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.dark .acad-interpretation {
+  background: linear-gradient(to right, rgba(59, 130, 246, 0.14), rgba(99, 102, 241, 0.06));
+  border-left-color: #60a5fa;
+}
+
+.acad-interpretation strong.title {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #1d4ed8;
+  margin-bottom: 0.25rem;
+}
+
+.dark .acad-interpretation strong.title {
+  color: #93c5fd;
+}
