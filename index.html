@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Observatorio Integral &amp; Predictivo Nuñoa (2015–2029) | Secundaria → IESTP Nuñoa</title>
+  <title>Observatorio Integral &amp; Predictivo Nuñoa (2015–2029) | Colegios &amp; IESTP Nuñoa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@
   :class="darkMode ? 'dark bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'"
   class="transition-colors duration-300 antialiased selection:bg-blue-600 selection:text-white"
 >
-  <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800 shadow-sm transition-all">
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/90 dark:bg-slate-900/90 border-b border-slate-200/80 dark:border-slate-800 shadow-sm transition-all">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800/80">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-blue-600/20">
@@ -46,23 +46,70 @@
             <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300">NUÑOA · MELGAR · PUNO</span>
           </div>
           <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight mt-0.5">
-            Observatorio Educativo &amp; Predictivo <span class="text-blue-600 dark:text-blue-400">Secundaria → IESTP Nuñoa</span>
+            Observatorio Educativo &amp; Predictivo <span class="text-blue-600 dark:text-blue-400">Distrito de Nuñoa</span>
           </h1>
         </div>
       </div>
 
-      <nav class="flex flex-wrap items-center gap-1.5" aria-label="Módulos del observatorio">
-        <button @click="switchTab('sec-matricula')" :class="activeTab === 'sec-matricula' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/25' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 flex items-center gap-1.5">
-          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> 1. Secundaria (2015–28)
+      <!-- MENÚ DE NAVEGACIÓN SOLICITADO -->
+      <nav class="flex flex-wrap items-center gap-1.5" aria-label="Menú principal">
+        <!-- 1. Colegios -->
+        <button @click="switchTab('colegios')" :class="activeTab === 'colegios' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/25' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'" class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition-all duration-200 flex items-center gap-1.5">
+          <i data-lucide="school" class="w-3.5 h-3.5"></i> Colegios
         </button>
-        <button @click="switchTab('sec-desercion')" :class="activeTab === 'sec-desercion' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/25' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 flex items-center gap-1.5">
-          <i data-lucide="user-minus" class="w-3.5 h-3.5"></i> 2. Deserción &amp; Recursos
+
+        <!-- 2. IESTP Nuñoa -->
+        <button @click="switchTab('iestp')" :class="activeTab === 'iestp' ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/25' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'" class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition-all duration-200 flex items-center gap-1.5">
+          <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> IESTP Nuñoa
         </button>
-        <button @click="switchTab('iestp-articulacion')" :class="activeTab === 'iestp-articulacion' ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/25 ring-2 ring-indigo-400/40' : 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100'" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all duration-200 flex items-center gap-1.5">
-          <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> 3. Articulación IESTP Nuñoa
-        </button>
-        <button @click="switchTab('fichas-metodologia')" :class="activeTab === 'fichas-metodologia' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/25' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 flex items-center gap-1.5">
-          <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i> 4. Fichas &amp; Metodología
+
+        <!-- 3. Predicción (con Submenú Desplegable: Colegios / IESTP Nuñoa) -->
+        <div class="relative" @mouseenter="predMenuOpen = true" @mouseleave="predMenuOpen = false">
+          <button 
+            @click="predMenuOpen = !predMenuOpen" 
+            :class="(activeTab === 'pred-colegios' || activeTab === 'pred-iestp') ? 'bg-teal-600 text-white shadow-md shadow-teal-600/25' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'" 
+            class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition-all duration-200 flex items-center gap-1.5"
+          >
+            <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+            <span>Predicción</span>
+            <span class="text-[10px] opacity-85" x-text="activeTab === 'pred-colegios' ? '(Colegios)' : activeTab === 'pred-iestp' ? '(IESTP)' : ''"></span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+          </button>
+
+          <div 
+            x-show="predMenuOpen" 
+            x-transition.opacity.duration.150ms
+            class="absolute left-0 mt-1 w-64 rounded-xl bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-700 py-1.5 z-50"
+          >
+            <button 
+              @click="switchTab('pred-colegios'); predMenuOpen = false" 
+              :class="activeTab === 'pred-colegios' ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'"
+              class="w-full text-left px-3.5 py-2.5 text-xs font-bold flex items-start gap-2.5 transition"
+            >
+              <i data-lucide="users" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i>
+              <div>
+                <span class="block font-extrabold">Predicción Colegios (2027–2028)</span>
+                <span class="text-[10px] text-slate-500 font-normal">Proyección por grados, egresados y deserción</span>
+              </div>
+            </button>
+            <div class="border-t border-slate-100 dark:border-slate-800 my-1"></div>
+            <button 
+              @click="switchTab('pred-iestp'); predMenuOpen = false" 
+              :class="activeTab === 'pred-iestp' ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'"
+              class="w-full text-left px-3.5 py-2.5 text-xs font-bold flex items-start gap-2.5 transition"
+            >
+              <i data-lucide="cpu" class="w-4 h-4 text-indigo-600 mt-0.5 shrink-0"></i>
+              <div>
+                <span class="block font-extrabold">Predicción IESTP Nuñoa (2027–2029)</span>
+                <span class="text-[10px] text-slate-500 font-normal">Ingresantes por carrera y absorción territorial</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Estudio de Predicción (Texto Completo) -->
+        <button @click="switchTab('estudio')" :class="activeTab === 'estudio' ? 'bg-amber-600 text-white shadow-md shadow-amber-600/25' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'" class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition-all duration-200 flex items-center gap-1.5">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Estudio de Predicción
         </button>
       </nav>
 
@@ -77,11 +124,12 @@
       </div>
     </div>
 
-    <div class="bg-slate-50/90 dark:bg-slate-900/90 py-2.5">
+    <!-- Barra secundaria visible en Predicción para alternar rápido entre submenús y parámetros -->
+    <div x-show="activeTab === 'colegios' || activeTab === 'pred-colegios' || activeTab === 'pred-iestp'" class="bg-slate-50/95 dark:bg-slate-900/95 py-2.5 border-t border-slate-100 dark:border-slate-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center gap-4">
-        <div class="flex items-center gap-2 flex-1 min-w-[280px]">
-          <label for="schoolSelect" class="text-xs font-extrabold text-slate-700 dark:text-slate-300 whitespace-nowrap flex items-center gap-1">
-            <i data-lucide="school" class="w-3.5 h-3.5 text-blue-600"></i> Colegio Secundario:
+        <div x-show="activeTab === 'colegios' || activeTab === 'pred-colegios'" class="flex items-center gap-2 flex-1 min-w-[280px]">
+          <label for="schoolSelect" class="text-xs font-extrabold text-slate-700 dark:text-slate-300 whitespace-nowrap">
+            🏫 Institución Educativa:
           </label>
           <select id="schoolSelect" x-model="selectedSchool" @change="recompute()" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-bold focus:ring-2 focus:ring-blue-500 outline-none">
             <option value="ALL">📊 Consolidado Distrital (4 II.EE. Secundarias de Nuñoa)</option>
@@ -92,104 +140,401 @@
           </select>
         </div>
 
-        <div class="flex items-center gap-2 min-w-[230px]">
-          <label for="scenarioSelect" class="text-xs font-extrabold text-slate-700 dark:text-slate-300 whitespace-nowrap">
-            📈 Escenario:
-          </label>
-          <select id="scenarioSelect" x-model="scenario" @change="recompute()" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs font-bold focus:ring-2 focus:ring-blue-500 outline-none">
-            <option value="base">Base (Tendencia Ponderada)</option>
-            <option value="optimista">Optimista (+10% Captación)</option>
-            <option value="pesimista">Crítico (-10% Contracción)</option>
-          </select>
-        </div>
+        <div x-show="activeTab === 'pred-colegios' || activeTab === 'pred-iestp'" class="flex flex-wrap items-center gap-4">
+          <div class="flex items-center gap-1.5 bg-white dark:bg-slate-800 p-1 rounded-lg border border-slate-200 dark:border-slate-700">
+            <button @click="switchTab('pred-colegios')" :class="activeTab === 'pred-colegios' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300'" class="px-2.5 py-1 rounded-md text-xs font-bold transition">Submenú: Colegios</button>
+            <button @click="switchTab('pred-iestp')" :class="activeTab === 'pred-iestp' ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-300'" class="px-2.5 py-1 rounded-md text-xs font-bold transition">Submenú: IESTP Nuñoa</button>
+          </div>
 
-        <div class="flex items-center gap-2 min-w-[210px]">
-          <label for="weightRange" class="text-xs font-extrabold text-slate-700 dark:text-slate-300 whitespace-nowrap">
-            ⚖️ Peso Reciente: <span class="text-blue-600 dark:text-blue-400 font-mono" x-text="weightPct + '%'"></span>
-          </label>
-          <input id="weightRange" type="range" min="0" max="100" step="10" x-model.number="weightPct" @input="recompute()" class="w-24 accent-blue-600 cursor-pointer" />
-        </div>
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-extrabold text-slate-700 dark:text-slate-300">📈 Escenario:</label>
+            <select x-model="scenario" @change="recompute()" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs font-bold">
+              <option value="base">Base (Tendencia Ponderada)</option>
+              <option value="optimista">Optimista (+10% Captación)</option>
+              <option value="pesimista">Crítico (-10% Contracción)</option>
+            </select>
+          </div>
 
-        <div class="flex items-center gap-2 min-w-[220px]">
-          <label for="careerSplitRange" class="text-xs font-extrabold text-indigo-700 dark:text-indigo-300 whitespace-nowrap">
-            🎓 Contab/Comp: <span class="font-mono" x-text="splitContab + '% / ' + (100 - splitContab) + '%'"></span>
-          </label>
-          <input id="careerSplitRange" type="range" min="30" max="70" step="5" x-model.number="splitContab" @input="recompute()" class="w-20 accent-indigo-600 cursor-pointer" />
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-extrabold text-slate-700 dark:text-slate-300">
+              ⚖️ Peso Reciente: <span class="text-blue-600 dark:text-blue-400 font-mono" x-text="weightPct + '%'"></span>
+            </label>
+            <input type="range" min="0" max="100" step="10" x-model.number="weightPct" @input="recompute()" class="w-24 accent-blue-600 cursor-pointer" />
+          </div>
+
+          <div x-show="activeTab === 'pred-iestp'" class="flex items-center gap-2">
+            <label class="text-xs font-extrabold text-indigo-700 dark:text-indigo-300">
+              🎓 Contab/Comp: <span class="font-mono" x-text="splitContab + '% / ' + (100 - splitContab) + '%'"></span>
+            </label>
+            <input type="range" min="30" max="70" step="5" x-model.number="splitContab" @input="recompute()" class="w-20 accent-indigo-600 cursor-pointer" />
+          </div>
         </div>
       </div>
     </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6" data-aos="fade-up">
-      <div class="kpi-card bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Matrícula Sec. 2026</span>
-        <div class="text-2xl font-extrabold mt-1 font-mono" x-text="kpis.sec2026"></div>
-        <span class="text-xs font-semibold text-rose-600 dark:text-rose-400 mt-1 block" x-text="kpis.secDeltaHist"></span>
-      </div>
-      <div class="kpi-card bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Proy. Sec. 2027 → 2028</span>
-        <div class="text-2xl font-extrabold text-blue-600 dark:text-blue-400 mt-1 font-mono" x-text="kpis.secProjPair"></div>
-        <span class="text-xs text-slate-500 mt-1 block" x-text="kpis.secDeltaProj"></span>
-      </div>
-      <div class="kpi-card bg-white dark:bg-slate-900 rounded-2xl p-4 border-l-4 border-l-amber-500 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Egresados 5.° Sec. 2026</span>
-        <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1 font-mono" x-text="kpis.egresados2026 + ' alumnos'"></div>
-        <span class="text-xs text-slate-500 mt-1 block" x-text="'Proy. 2027: ' + kpis.egresados2027 + ' egresados'"></span>
-      </div>
-      <div class="kpi-card bg-gradient-to-br from-indigo-600 to-blue-700 text-white rounded-2xl p-4 shadow-md shadow-indigo-600/20">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">Ingresantes IESTP 2027</span>
-        <div class="text-2xl font-extrabold mt-1 font-mono" x-text="kpis.iestpIng2027 + ' nuevos'"></div>
-        <span class="text-xs text-indigo-100 mt-1 block" x-text="'Contab: ' + kpis.contab2027 + ' | Comp: ' + kpis.comp2027"></span>
-      </div>
-      <div class="kpi-card bg-gradient-to-br from-teal-600 to-emerald-700 text-white rounded-2xl p-4 shadow-md shadow-teal-600/20">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-teal-100">Ingresantes IESTP 2028</span>
-        <div class="text-2xl font-extrabold mt-1 font-mono" x-text="kpis.iestpIng2028 + ' nuevos'"></div>
-        <span class="text-xs text-teal-100 mt-1 block" x-text="'Contab: ' + kpis.contab2028 + ' | Comp: ' + kpis.comp2028"></span>
-      </div>
-    </section>
 
-    <!-- MÓDULO 1 -->
-    <section x-show="activeTab === 'sec-matricula'" x-transition.opacity.duration.300ms>
+    <!-- =========================================================================
+         SECCIÓN 1: COLEGIOS (ANÁLISIS DEMOGRÁFICO HISTÓRICO 2015–2026 COMPLETO)
+         ========================================================================= -->
+    <section x-show="activeTab === 'colegios'" x-transition.opacity.duration.250ms>
+      <div class="mb-6">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">Diagnóstico Histórico y Demográfico (2015 – 2026)</span>
+        <h2 class="text-2xl font-extrabold tracking-tight">Educación Secundaria en el Distrito de Nuñoa</h2>
+        <p class="text-xs text-slate-500 mt-1">Análisis demográfico completo de alumnado, grados, género (2026), plana docente, secciones y carga por aula en cada año auditado (ESCALE – MINEDU).</p>
+      </div>
+
+      <!-- KPIs Demográficos Colegios -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="kpi-card bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Matrícula Total 2026</span>
+          <div class="text-2xl font-extrabold mt-1 font-mono" x-text="kpis.sec2026 + ' alumnos'"></div>
+          <span class="text-xs font-semibold text-rose-600 dark:text-rose-400 mt-1 block" x-text="kpis.secDeltaHist"></span>
+        </div>
+        <div class="kpi-card bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Distribución por Sexo 2026</span>
+          <div class="text-xl font-extrabold text-blue-600 dark:text-blue-400 mt-1 font-mono" x-text="colDemo.hombres2026 + ' H / ' + colDemo.mujeres2026 + ' M'"></div>
+          <span class="text-xs text-slate-500 mt-1 block" x-text="colDemo.pctSexo2026"></span>
+        </div>
+        <div class="kpi-card bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Docentes &amp; Secciones 2026</span>
+          <div class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1 font-mono" x-text="colDemo.doc2026 + ' doc. / ' + colDemo.sec2026 + ' sec.'"></div>
+          <span class="text-xs text-slate-500 mt-1 block" x-text="'En 2015: ' + colDemo.doc2015 + ' doc. / ' + colDemo.sec2015 + ' sec.'"></span>
+        </div>
+        <div class="kpi-card bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Ratios Pedagógicos 2026</span>
+          <div class="text-xl font-extrabold text-teal-600 dark:text-teal-400 mt-1 font-mono" x-text="colDemo.alumSec2026 + ' alum/aula'"></div>
+          <span class="text-xs text-slate-500 mt-1 block" x-text="colDemo.alumDoc2026 + ' alumnos por docente'"></span>
+        </div>
+      </div>
+
+      <!-- Gráficos Demográficos Históricos Colegios -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <div class="flex items-start justify-between gap-2 mb-3">
-            <div>
-              <h2 class="text-base font-extrabold">Gráfico 1: Evolución Histórica (2015–2026) y Pronóstico (2027–2028)</h2>
-              <p class="text-xs text-slate-500">Serie temporal de matrícula secundaria por institución educativa</p>
-            </div>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">Serie Temporal</span>
-          </div>
-          <div id="chartSecTrend" class="min-h-[320px]"></div>
-          <div class="acad-interpretation" x-html="interp.g1"></div>
+          <h3 class="text-base font-extrabold">Gráfico C1: Evolución Demográfica de Matrícula (2015–2026)</h3>
+          <p class="text-xs text-slate-500 mb-3">Trayectoria histórica anual por institución educativa secundaria</p>
+          <div id="chartColHistTotal" class="min-h-[320px]"></div>
+          <div class="acad-interpretation" x-html="interp.col1"></div>
         </div>
+
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <div class="flex items-start justify-between gap-2 mb-3">
-            <div>
-              <h2 class="text-base font-extrabold">Gráfico 2: Estructura Piramidal por Grado (2026 Real vs. 2027–2028)</h2>
-              <p class="text-xs text-slate-500">Transición de cohortes desde 1.° hasta 5.° grado de secundaria</p>
-            </div>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300">Cohortes</span>
-          </div>
-          <div id="chartSecGrades" class="min-h-[320px]"></div>
-          <div class="acad-interpretation" x-html="interp.g2"></div>
+          <h3 class="text-base font-extrabold">Gráfico C2: Composición Histórica por Grado (1.° a 5.° Grado, 2015–2026)</h3>
+          <p class="text-xs text-slate-500 mb-3">Evolución de cada grado de estudios en la serie auditada</p>
+          <div id="chartColHistGrades" class="min-h-[320px]"></div>
+          <div class="acad-interpretation" x-html="interp.col2"></div>
         </div>
       </div>
 
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <div class="flex items-start justify-between gap-2 mb-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <h3 class="text-base font-extrabold">Gráfico C3: Plana Docente, Secciones y Carga por Aula (2015–2026)</h3>
+          <p class="text-xs text-slate-500 mb-3">Relación histórica entre dotación de docentes, aulas abiertas y alumnos por sección</p>
+          <div id="chartColHistResources" class="min-h-[320px]"></div>
+          <div class="acad-interpretation" x-html="interp.col3"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <h3 class="text-base font-extrabold">Gráfico C4: Estructura Demográfica por Sexo en 2026 (Hombres vs. Mujeres)</h3>
+          <p class="text-xs text-slate-500 mb-3">Distribución de género por institución educativa secundaria</p>
+          <div id="chartColGender2026" class="min-h-[320px]"></div>
+          <div class="acad-interpretation" x-html="interp.col4"></div>
+        </div>
+      </div>
+
+      <!-- Tabla Año por Año (2015 - 2026) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
-            <h2 class="text-base font-extrabold">Tabla 1: Matriz Detallada de Matrícula Secundaria y Proyección por Grado (2026–2028)</h2>
-            <p class="text-xs text-slate-500">Desagregación grado por grado, egresados de 5.° grado y deserción aparente interanual</p>
+            <h3 class="text-base font-extrabold">Tabla C1: Serie Anual Completa (2015–2026) — Alumnos por Grado, Docentes, Secciones y Ratios</h3>
+            <p class="text-xs text-slate-500">Detalle año por año según selección activa (<span class="font-bold text-blue-600" x-text="selectedSchool === 'ALL' ? 'Consolidado 4 Colegios' : activeSecModels[0].nombre"></span>)</p>
           </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Datos Auditados</span>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">Serie 2015–2026</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-center border-collapse">
             <thead>
               <tr class="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold">
-                <th class="p-3 text-left rounded-tl-lg">Institución Educativa</th>
-                <th class="p-3">Ámbito</th>
+                <th class="p-2.5 text-left">Año</th>
+                <th class="p-2.5">1.° Grado</th>
+                <th class="p-2.5">2.° Grado</th>
+                <th class="p-2.5">3.° Grado</th>
+                <th class="p-2.5">4.° Grado</th>
+                <th class="p-2.5">5.° Grado</th>
+                <th class="p-2.5 bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">Total Alumnos</th>
+                <th class="p-2.5">Var. Anual</th>
+                <th class="p-2.5">Docentes</th>
+                <th class="p-2.5">Secciones</th>
+                <th class="p-2.5">Alum./Doc.</th>
+                <th class="p-2.5">Alum./Sec.</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <template x-for="yr in colAnnualRows" :key="yr.anio">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                  <td class="p-2.5 text-left font-extrabold font-mono" x-text="yr.anio"></td>
+                  <td class="p-2.5 font-mono" x-text="yr.g1"></td>
+                  <td class="p-2.5 font-mono" x-text="yr.g2"></td>
+                  <td class="p-2.5 font-mono" x-text="yr.g3"></td>
+                  <td class="p-2.5 font-mono" x-text="yr.g4"></td>
+                  <td class="p-2.5 font-mono" x-text="yr.g5"></td>
+                  <td class="p-2.5 font-extrabold text-blue-600 dark:text-blue-400 font-mono" x-text="yr.total"></td>
+                  <td class="p-2.5 font-mono text-[11px]" x-text="yr.varPct"></td>
+                  <td class="p-2.5 font-bold font-mono" x-text="yr.docentes"></td>
+                  <td class="p-2.5 font-mono" x-text="yr.secciones"></td>
+                  <td class="p-2.5 font-mono" x-text="yr.alumDoc"></td>
+                  <td class="p-2.5 font-mono" x-text="yr.alumSec"></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+        <div class="acad-interpretation" x-html="interp.colT1"></div>
+      </div>
+
+      <!-- Fichas Institucionales de los 4 Colegios -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <template x-for="c in allColegios" :key="c.id">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-extrabold text-sm" x-text="c.nombre"></h3>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300" x-text="c.area + ' · Cód. Mod. ' + c.codigoModular"></span>
+            </div>
+            <div class="space-y-1.5 text-xs">
+              <div class="flex justify-between border-b border-dashed border-slate-200 dark:border-slate-800 pb-1">
+                <span class="text-slate-500">Director(a) / Dirección:</span>
+                <strong x-text="c.director + ' (' + c.direccion + ')'"></strong>
+              </div>
+              <div class="flex justify-between border-b border-dashed border-slate-200 dark:border-slate-800 pb-1">
+                <span class="text-slate-500">Evolución Matrícula (2015 → 2026):</span>
+                <strong class="font-mono" x-text="c.historico.total[0] + ' → ' + c.historico.total[11] + ' alumnos'"></strong>
+              </div>
+              <div class="flex justify-between border-b border-dashed border-slate-200 dark:border-slate-800 pb-1">
+                <span class="text-slate-500">Género 2026 (Hombres / Mujeres):</span>
+                <strong class="font-mono" x-text="c.genero2026.totalH + ' H / ' + c.genero2026.totalM + ' M'"></strong>
+              </div>
+              <div class="flex justify-between pb-1">
+                <span class="text-slate-500">Docentes / Secciones 2026:</span>
+                <strong class="font-mono" x-text="c.historico.docentes[11] + ' doc. / ' + c.historico.secciones[11] + ' sec. (' + c.historico.secGrados2026 + ')'"></strong>
+              </div>
+            </div>
+            <p class="mt-3 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 text-[11px] text-slate-600 dark:text-slate-400" x-text="c.observaciones"></p>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECCIÓN 2: IESTP NUÑOA (ANÁLISIS GRÁFICO Y TABLAS AUDITADAS 2015–2026)
+         ========================================================================= -->
+    <section x-show="activeTab === 'iestp'" x-transition.opacity.duration.250ms>
+      <div class="bg-gradient-to-r from-indigo-900 via-blue-900 to-slate-900 text-white rounded-2xl p-6 mb-6 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-indigo-300">Educación Superior Tecnológica · Cód. Modular 1028554 · Local 460332</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Instituto de Educación Superior Tecnológico Público de Nuñoa</h2>
+            <p class="text-xs text-slate-300 mt-1">Director: <strong>Llanos Gonzales Orlando Tito</strong> · Jirón Huáscar 100, Nuñoa · Programas: <strong>Contabilidad</strong> y <strong>Computación e Informática / APSTI</strong></p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md rounded-xl px-4 py-3 border border-white/15 text-right">
+            <span class="text-[10px] uppercase tracking-wider text-indigo-200 block">Matrícula Oficial 2026</span>
+            <span class="text-2xl font-extrabold font-mono text-amber-300">149 estudiantes</span>
+            <span class="text-[11px] text-slate-200 block">53 Hombres (35.6%) · 96 Mujeres (64.4%)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPIs IESTP -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="kpi-card bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Estructura Ciclos 2026</span>
+          <div class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1 font-mono">I: 51 | III: 48 | V: 50</div>
+          <span class="text-xs text-slate-500 mt-1 block">2 secciones por ciclo impar (6 aulas)</span>
+        </div>
+        <div class="kpi-card bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Plana Docente 2026</span>
+          <div class="text-2xl font-extrabold text-blue-600 dark:text-blue-400 mt-1 font-mono">17 docentes</div>
+          <span class="text-xs text-teal-600 dark:text-teal-400 font-semibold mt-1 block">+88.9% vs. 2015 (9 docentes)</span>
+        </div>
+        <div class="kpi-card bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Ratios Académicos 2026</span>
+          <div class="text-xl font-extrabold text-teal-600 dark:text-teal-400 mt-1 font-mono">24.83 alum/sec</div>
+          <span class="text-xs text-slate-500 mt-1 block">8.76 estudiantes por docente</span>
+        </div>
+        <div class="kpi-card bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Retención Interna Promedio</span>
+          <div class="text-xl font-extrabold text-amber-600 dark:text-amber-400 mt-1 font-mono">I→III: 81.8%</div>
+          <span class="text-xs text-slate-500 mt-1 block">Promoción III→V: 92.7%</span>
+        </div>
+      </div>
+
+      <!-- Gráficos IESTP -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <h3 class="text-base font-extrabold">Gráfico I1: Evolución Histórica por Ciclos Académicos (2015–2026)</h3>
+          <p class="text-xs text-slate-500 mb-3">Distribución de matrícula en Ciclos I, III y V (semestre impar ESCALE)</p>
+          <div id="chartIestpHistCycles" class="min-h-[320px]"></div>
+          <div class="acad-interpretation" x-html="interp.iestp1"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <h3 class="text-base font-extrabold">Gráfico I2: Composición por Género y Ciclo en 2026 (Hombres vs. Mujeres)</h3>
+          <p class="text-xs text-slate-500 mb-3">Predominio femenino (64.4 %) en los tres ciclos académicos activos</p>
+          <div id="chartIestpGender2026" class="min-h-[320px]"></div>
+          <div class="acad-interpretation" x-html="interp.iestp2"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <h3 class="text-base font-extrabold">Gráfico I3: Evolución de Docentes y Carga por Sección IESTP (2015–2026)</h3>
+          <p class="text-xs text-slate-500 mb-3">Fortalecimiento de la plana docente tecnológica y estabilidad de 6 secciones</p>
+          <div id="chartIestpHistResources" class="min-h-[320px]"></div>
+          <div class="acad-interpretation" x-html="interp.iestp3"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-extrabold">Tabla I1: Serie Histórica Oficial IESTP Nuñoa (2015–2026)</h3>
+            <p class="text-xs text-slate-500 mb-3">Matrícula por ciclos, docentes, secciones y ratios pedagógicos</p>
+            <div class="overflow-x-auto max-h-[320px]">
+              <table class="w-full text-xs text-center border-collapse">
+                <thead class="sticky top-0 bg-slate-100 dark:bg-slate-800 font-bold">
+                  <tr>
+                    <th class="p-2 text-left">Año</th>
+                    <th class="p-2">Ciclo I</th>
+                    <th class="p-2">Ciclo III</th>
+                    <th class="p-2">Ciclo V</th>
+                    <th class="p-2 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">Total</th>
+                    <th class="p-2">Doc.</th>
+                    <th class="p-2">Sec.</th>
+                    <th class="p-2">Alum/Doc</th>
+                    <th class="p-2">Alum/Sec</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                  <template x-for="ir in iestpAnnualRows" :key="ir.anio">
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                      <td class="p-2 text-left font-extrabold font-mono" x-text="ir.anio"></td>
+                      <td class="p-2 font-mono" x-text="ir.c1"></td>
+                      <td class="p-2 font-mono" x-text="ir.c3"></td>
+                      <td class="p-2 font-mono" x-text="ir.c5"></td>
+                      <td class="p-2 font-extrabold text-indigo-600 dark:text-indigo-400 font-mono" x-text="ir.total"></td>
+                      <td class="p-2 font-bold font-mono" x-text="ir.docentes"></td>
+                      <td class="p-2 font-mono" x-text="ir.secciones"></td>
+                      <td class="p-2 font-mono" x-text="ir.alumDoc"></td>
+                      <td class="p-2 font-mono" x-text="ir.alumSec"></td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="acad-interpretation" x-html="interp.iestpT1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECCIÓN 3A: PREDICCIÓN -> SUBMENÚ COLEGIOS (MATRÍCULA, COHORTES Y DESERCIÓN)
+         ========================================================================= -->
+    <section x-show="activeTab === 'pred-colegios'" x-transition.opacity.duration.250ms>
+      <div class="mb-6">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-teal-600 dark:text-teal-400">Módulo Predictivo · Submenú 1: Educación Secundaria</span>
+        <h2 class="text-2xl font-extrabold tracking-tight">Proyección de Matrícula Secundaria, Egresados y Deserción (2027–2028)</h2>
+        <p class="text-xs text-slate-500 mt-1">Simulación intergrado de cohortes, cálculo de egresados de 5.° grado y estimación de deserción aparente interanual.</p>
+      </div>
+
+      <!-- KPIs Predicción Colegios -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="kpi-card bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Matrícula Base 2026</span>
+          <div class="text-2xl font-extrabold mt-1 font-mono" x-text="kpis.sec2026 + ' alum.'"></div>
+          <span class="text-xs text-slate-500 mt-1 block">Población escolar auditada</span>
+        </div>
+        <div class="kpi-card bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Pronóstico 2027 → 2028</span>
+          <div class="text-2xl font-extrabold text-blue-600 dark:text-blue-400 mt-1 font-mono" x-text="kpis.secProjPair"></div>
+          <span class="text-xs text-slate-500 mt-1 block" x-text="kpis.secDeltaProj"></span>
+        </div>
+        <div class="kpi-card bg-white dark:bg-slate-900 rounded-2xl p-4 border-l-4 border-l-amber-500 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Egresados 5.° Sec. (2026 → 2027)</span>
+          <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1 font-mono" x-text="kpis.egresados2026 + ' → ' + kpis.egresados2027"></div>
+          <span class="text-xs text-slate-500 mt-1 block">Oferta potencial hacia educación superior</span>
+        </div>
+        <div class="kpi-card bg-white dark:bg-slate-900 rounded-2xl p-4 border-l-4 border-l-rose-500 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Deserción Proyectada (26→28)</span>
+          <div class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-1 font-mono" x-text="kpis.totalDrop2628 + ' alum.'"></div>
+          <span class="text-xs text-slate-500 mt-1 block">Pérdida acumulada en promoción intergrado</span>
+        </div>
+      </div>
+
+      <!-- Gráficos Predicción Colegios -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <h3 class="text-base font-extrabold">Gráfico PC1: Trayectoria Histórica y Pronóstico por Colegio (2015–2028)</h3>
+          <p class="text-xs text-slate-500 mb-3">Proyección de matrícula total en horizonte 2027–2028</p>
+          <div id="chartPredColTrend" class="min-h-[320px]"></div>
+          <div class="acad-interpretation" x-html="interp.g1"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <h3 class="text-base font-extrabold">Gráfico PC2: Proyección por Grado de Estudio (2026 vs. 2027 y 2028)</h3>
+          <p class="text-xs text-slate-500 mb-3">Desplazamiento de cohortes desde 1.° hasta 5.° grado</p>
+          <div id="chartPredColGrades" class="min-h-[320px]"></div>
+          <div class="acad-interpretation" x-html="interp.g2"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <h3 class="text-base font-extrabold">Gráfico PC3: Deserción Aparente Proyectada (2026→2027 y 2027→2028)</h3>
+          <p class="text-xs text-slate-500 mb-3">Estudiantes no promovidos / trasladados fuera del distrito por institución</p>
+          <div id="chartPredColDropouts" class="min-h-[320px]"></div>
+          <div class="acad-interpretation" x-html="interp.g3"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-extrabold">Tabla PC1: Trazabilidad Histórica de Cohortes Quinquenales (1.° → 5.° Grado)</h3>
+            <p class="text-xs text-slate-500 mb-3">Retención real observada en promociones completas</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-center border-collapse">
+                <thead>
+                  <tr class="bg-slate-100 dark:bg-slate-800 font-bold">
+                    <th class="p-2.5 text-left">Colegio</th>
+                    <th class="p-2.5">2016–2020</th>
+                    <th class="p-2.5">2020–2024</th>
+                    <th class="p-2.5">2021–2025</th>
+                    <th class="p-2.5">2022–2026</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                  <template x-for="row in activeSecModels" :key="row.id + '-coh'">
+                    <tr>
+                      <td class="p-2.5 text-left font-bold" x-text="row.nombreCorto"></td>
+                      <td class="p-2.5 font-mono" x-text="row.cohortMap['2016–2020']"></td>
+                      <td class="p-2.5 font-mono" x-text="row.cohortMap['2020–2024']"></td>
+                      <td class="p-2.5 font-mono" x-text="row.cohortMap['2021–2025']"></td>
+                      <td class="p-2.5 font-mono" x-text="row.cohortMap['2022–2026']"></td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="acad-interpretation" x-html="interp.t2"></div>
+        </div>
+      </div>
+
+      <!-- Tabla Detallada de Proyección por Grado y Deserción -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <h3 class="text-base font-extrabold mb-1">Tabla PC2: Matriz Detallada de Proyección por Grado, Egresados y Deserción (2026–2028)</h3>
+        <p class="text-xs text-slate-500 mb-4">Resultados completos por colegio secundario bajo el escenario seleccionado</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-center border-collapse">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold">
+                <th class="p-3 text-left">Institución Educativa</th>
                 <th class="p-3">2026 Real</th>
                 <th class="p-3">5.°G (2026)</th>
                 <th class="p-3">2027 (1°G)</th>
@@ -200,14 +545,13 @@
                 <th class="p-3">Total 2027</th>
                 <th class="p-3">Deserción 26→27</th>
                 <th class="p-3">Total 2028</th>
-                <th class="p-3 rounded-tr-lg">Deserción 27→28</th>
+                <th class="p-3">Deserción 27→28</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-              <template x-for="row in activeSecModels" :key="row.id">
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+              <template x-for="row in activeSecModels" :key="row.id + '-p'">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
                   <td class="p-3 text-left font-bold" x-text="row.nombre"></td>
-                  <td class="p-3" x-text="row.area"></td>
                   <td class="p-3 font-extrabold font-mono" x-text="row.total2026"></td>
                   <td class="p-3 font-bold text-amber-600 dark:text-amber-400 font-mono" x-text="row.grades2026[4]"></td>
                   <td class="p-3 font-mono" x-text="row.grades2027[0]"></td>
@@ -216,9 +560,9 @@
                   <td class="p-3 font-mono" x-text="row.grades2027[3]"></td>
                   <td class="p-3 font-bold text-amber-600 dark:text-amber-400 font-mono" x-text="row.grades2027[4]"></td>
                   <td class="p-3 font-extrabold text-blue-600 dark:text-blue-400 font-mono" x-text="row.total2027"></td>
-                  <td class="p-3"><span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-bold" x-text="row.drop2027 + ' (' + row.rateDrop2027.toFixed(1) + '%)'"></span></td>
+                  <td class="p-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-bold" x-text="row.drop2027 + ' (' + row.rateDrop2027.toFixed(1) + '%)'"></span></td>
                   <td class="p-3 font-extrabold text-teal-600 dark:text-teal-400 font-mono" x-text="row.total2028"></td>
-                  <td class="p-3"><span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 font-bold" x-text="row.drop2028 + ' (' + row.rateDrop2028.toFixed(1) + '%)'"></span></td>
+                  <td class="p-3"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 font-bold" x-text="row.drop2028 + ' (' + row.rateDrop2028.toFixed(1) + '%)'"></span></td>
                 </tr>
               </template>
             </tbody>
@@ -228,190 +572,81 @@
       </div>
     </section>
 
-    <!-- MÓDULO 2 -->
-    <section x-show="activeTab === 'sec-desercion'" x-transition.opacity.duration.300ms>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <div class="flex items-start justify-between gap-2 mb-3">
-            <div>
-              <h2 class="text-base font-extrabold">Gráfico 3: Deserción Aparente Proyectada (2026→2027 y 2027→2028)</h2>
-              <p class="text-xs text-slate-500">Estudiantes perdidos en la promoción intergrado (1.°–4.°G hacia 2.°–5.°G)</p>
-            </div>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">Alerta TOE</span>
-          </div>
-          <div id="chartSecDropouts" class="min-h-[320px]"></div>
-          <div class="acad-interpretation" x-html="interp.g3"></div>
-        </div>
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <div class="flex items-start justify-between gap-2 mb-3">
-            <div>
-              <h2 class="text-base font-extrabold">Gráfico 4: Evolución de Docentes, Secciones y Carga por Aula (2015–2026)</h2>
-              <p class="text-xs text-slate-500">Capacidad instalada docente vs. alumnos por sección en secundaria</p>
-            </div>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Gestión Escolar</span>
-          </div>
-          <div id="chartSecResources" class="min-h-[320px]"></div>
-          <div class="acad-interpretation" x-html="interp.g4"></div>
-        </div>
-      </div>
-
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <div class="flex items-start justify-between gap-2 mb-4">
-          <div>
-            <h2 class="text-base font-extrabold">Tabla 2: Trazabilidad de Cohortes Quinquenales y Dotación Docente (2015–2026)</h2>
-            <p class="text-xs text-slate-500">Eficiencia terminal de 1.° a 5.° grado e indicadores de atención pedagógica</p>
-          </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Eficiencia Interna</span>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-center border-collapse">
-            <thead>
-              <tr class="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold">
-                <th class="p-3 text-left rounded-tl-lg">Institución Educativa</th>
-                <th class="p-3">Cohorte 2016–2020</th>
-                <th class="p-3">Cohorte 2020–2024</th>
-                <th class="p-3">Cohorte 2021–2025</th>
-                <th class="p-3">Cohorte 2022–2026</th>
-                <th class="p-3">Docentes 2026</th>
-                <th class="p-3">Secciones 2026</th>
-                <th class="p-3">Alum./Docente</th>
-                <th class="p-3 rounded-tr-lg">Alum./Sección</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-              <template x-for="row in activeSecModels" :key="row.id + '-coh'">
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
-                  <td class="p-3 text-left font-bold" x-text="row.nombre"></td>
-                  <td class="p-3 font-mono" x-text="row.cohortMap['2016–2020']"></td>
-                  <td class="p-3 font-mono" x-text="row.cohortMap['2020–2024']"></td>
-                  <td class="p-3 font-mono" x-text="row.cohortMap['2021–2025']"></td>
-                  <td class="p-3 font-mono" x-text="row.cohortMap['2022–2026']"></td>
-                  <td class="p-3 font-bold font-mono" x-text="row.docentes2026"></td>
-                  <td class="p-3 font-mono" x-text="row.secciones2026 + ' (' + row.secGrados2026 + ')'"></td>
-                  <td class="p-3"><span class="px-2 py-0.5 rounded-md bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300 font-bold" x-text="row.rad2026 + ' alum/doc'"></span></td>
-                  <td class="p-3 font-bold font-mono" x-text="row.cas2026 + ' alum/aula'"></td>
-                </tr>
-              </template>
-            </tbody>
-          </table>
-        </div>
-        <div class="acad-interpretation" x-html="interp.t2"></div>
-      </div>
-    </section>
-
-    <!-- MÓDULO 3 -->
-    <section x-show="activeTab === 'iestp-articulacion'" x-transition.opacity.duration.300ms>
+    <!-- =========================================================================
+         SECCIÓN 3B: PREDICCIÓN -> SUBMENÚ IESTP NUÑOA (ARTICULACIÓN Y PROYECCIÓN)
+         ========================================================================= -->
+    <section x-show="activeTab === 'pred-iestp'" x-transition.opacity.duration.250ms>
       <div class="bg-gradient-to-r from-indigo-900 via-blue-900 to-slate-900 text-white rounded-2xl p-5 mb-6 shadow-lg border border-indigo-700/40">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-widest text-indigo-300">Modelo Econométrico de Transferencia Territorial</span>
-            <h2 class="text-lg sm:text-xl font-extrabold mt-0.5">Articulación Egresados 5.° Secundaria Nuñoa → Ingresantes IESTP Nuñoa (Cód. Mod. 1028554)</h2>
-            <p class="text-xs text-slate-300 mt-1">Correlación de Pearson significativa: <strong class="text-amber-300 font-mono">r = 0.6546 (p = 0.0400)</strong> · Tasa de Absorción Histórica: <strong class="text-teal-300 font-mono">40.22%</strong> · Tasa Reciente (2024–2026): <strong class="text-teal-300 font-mono">44.46%</strong></p>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-indigo-300">Módulo Predictivo · Submenú 2: Educación Superior Tecnológica</span>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-0.5">Predicción de Ingresantes y Matrícula del IESTP Nuñoa (2027–2029)</h2>
+            <p class="text-xs text-slate-300 mt-1">Correlación Egresados 5.° Sec. → Ciclo I IESTP: <strong class="text-amber-300 font-mono">r = 0.6546 (p = 0.0400)</strong> · Absorción Histórica: <strong class="text-teal-300 font-mono">40.22%</strong> · Absorción Reciente (2024–2026): <strong class="text-teal-300 font-mono">44.46%</strong></p>
           </div>
           <div class="bg-white/10 backdrop-blur-md rounded-xl px-4 py-2.5 border border-white/15 text-right">
-            <span class="text-[10px] uppercase tracking-wider text-indigo-200 block">Tasa Absorción Calibrada Modelo</span>
+            <span class="text-[10px] uppercase tracking-wider text-indigo-200 block">Tasa Absorción Calibrada</span>
             <span class="text-2xl font-extrabold font-mono text-amber-300" x-text="(iestpData.tasaCalibrada * 100).toFixed(2) + '%'"></span>
           </div>
         </div>
       </div>
 
+      <!-- KPIs Predicción IESTP -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="kpi-card bg-gradient-to-br from-indigo-600 to-blue-700 text-white rounded-2xl p-4 shadow-md">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">Ingresantes Proy. 2027</span>
+          <div class="text-2xl font-extrabold mt-1 font-mono" x-text="kpis.iestpIng2027 + ' nuevos'"></div>
+          <span class="text-xs text-indigo-100 mt-1 block" x-text="'Contab: ' + kpis.contab2027 + ' | Comp: ' + kpis.comp2027"></span>
+        </div>
+        <div class="kpi-card bg-gradient-to-br from-teal-600 to-emerald-700 text-white rounded-2xl p-4 shadow-md">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-100">Ingresantes Proy. 2028</span>
+          <div class="text-2xl font-extrabold mt-1 font-mono" x-text="kpis.iestpIng2028 + ' nuevos'"></div>
+          <span class="text-xs text-teal-100 mt-1 block" x-text="'Contab: ' + kpis.contab2028 + ' | Comp: ' + kpis.comp2028"></span>
+        </div>
+        <div class="kpi-card bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Ingresantes Proy. 2029</span>
+          <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1 font-mono" x-text="kpis.iestpIng2029 + ' nuevos'"></div>
+          <span class="text-xs text-slate-500 mt-1 block" x-text="'Contab: ' + kpis.contab2029 + ' | Comp: ' + kpis.comp2029"></span>
+        </div>
+        <div class="kpi-card bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Matrícula Total Proyectada</span>
+          <div class="text-xl font-extrabold text-blue-600 dark:text-blue-400 mt-1 font-mono" x-text="kpis.iestpTot27_29"></div>
+          <span class="text-xs text-slate-500 mt-1 block">Ciclos I + III + V (2027 → 2029)</span>
+        </div>
+      </div>
+
+      <!-- Gráficos Predicción IESTP -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <div class="flex items-start justify-between gap-2 mb-3">
-            <div>
-              <h2 class="text-base font-extrabold">Gráfico 5: Egresados 5.° Secundaria (t-1) vs. Ingresantes Ciclo I IESTP (t)</h2>
-              <p class="text-xs text-slate-500">Dinámica histórica (2015–2026) y proyección de captación (2027–2029)</p>
-            </div>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Correlación r=0.65</span>
-          </div>
-          <div id="chartIestpArticulation" class="min-h-[330px]"></div>
+          <h3 class="text-base font-extrabold">Gráfico PI1: Egresados 5.° Secundaria (t-1) vs. Ingresantes Ciclo I IESTP (t)</h3>
+          <p class="text-xs text-slate-500 mb-3">Transferencia demográfica histórica (2015–2026) y proyección (2027–2029)</p>
+          <div id="chartPredIestpArtic" class="min-h-[330px]"></div>
           <div class="acad-interpretation" x-html="interp.g5"></div>
         </div>
 
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <div class="flex items-start justify-between gap-2 mb-3">
-            <div>
-              <h2 class="text-base font-extrabold">Gráfico 6: Proyección de Ingresantes por Programa de Estudio (2026–2029)</h2>
-              <p class="text-xs text-slate-500">Distribución esperada entre Contabilidad y Computación e Informática / APSTI</p>
-            </div>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300">Por Carrera</span>
-          </div>
-          <div id="chartIestpCareers" class="min-h-[330px]"></div>
+          <h3 class="text-base font-extrabold">Gráfico PI2: Proyección de Ingresantes por Carrera (2026–2029)</h3>
+          <p class="text-xs text-slate-500 mb-3">Distribución proyectada entre Contabilidad y Computación e Informática / APSTI</p>
+          <div id="chartPredIestpCareers" class="min-h-[330px]"></div>
           <div class="acad-interpretation" x-html="interp.g6"></div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <div class="flex items-start justify-between gap-2 mb-3">
-            <div>
-              <h2 class="text-base font-extrabold">Gráfico 7: Estructura Histórica por Ciclos (I, III, V) y Docentes IESTP (2015–2028)</h2>
-              <p class="text-xs text-slate-500">Retención interna (I→III: 81.8% | III→V: 92.7%) y expansión de plana docente</p>
-            </div>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">Flujo Interno</span>
-          </div>
-          <div id="chartIestpCycles" class="min-h-[320px]"></div>
-          <div class="acad-interpretation" x-html="interp.g7"></div>
-        </div>
-
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-start justify-between gap-2 mb-3">
-              <div>
-                <h2 class="text-base font-extrabold">Tabla 3: Serie Histórica de Absorción Territorial (2015–2026)</h2>
-                <p class="text-xs text-slate-500">Relación interanual entre egresados de Nuñoa e ingresantes al IESTP</p>
-              </div>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">Serie Auditada</span>
-            </div>
-            <div class="overflow-x-auto max-h-[310px]">
-              <table class="w-full text-xs text-center border-collapse">
-                <thead class="sticky top-0 bg-slate-100 dark:bg-slate-800 font-bold">
-                  <tr>
-                    <th class="p-2.5 text-left">Transición</th>
-                    <th class="p-2.5">Egresados 5.° Sec.</th>
-                    <th class="p-2.5">Ingresantes Ciclo I</th>
-                    <th class="p-2.5">Tasa Absorción</th>
-                    <th class="p-2.5">Total IESTP</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-                  <template x-for="tr in iestpData.historicalTransitions" :key="tr.periodo">
-                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                      <td class="p-2 text-left font-bold" x-text="tr.periodo"></td>
-                      <td class="p-2 font-mono" x-text="tr.egresados"></td>
-                      <td class="p-2 font-bold text-blue-600 dark:text-blue-400 font-mono" x-text="tr.ingresantes"></td>
-                      <td class="p-2"><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 font-bold font-mono" x-text="tr.tasa.toFixed(2) + '%'"></span></td>
-                      <td class="p-2 font-mono" x-text="tr.totalIestp"></td>
-                    </tr>
-                  </template>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <div class="acad-interpretation" x-html="interp.t3"></div>
-        </div>
-      </div>
-
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <div class="flex items-start justify-between gap-2 mb-4">
-          <div>
-            <h2 class="text-base font-extrabold">Tabla 4: Pronóstico Oficial de Ingresantes por Carrera y Matrícula Total IESTP Nuñoa (2026–2029)</h2>
-            <p class="text-xs text-slate-500">Comparación entre Escenario Conservador, Modelo Base Ponderado y Regresión Lineal (OLS)</p>
-          </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Proyección 2027–2029</span>
-        </div>
+      <!-- Tabla Pronóstico Oficial IESTP -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm mb-6">
+        <h3 class="text-base font-extrabold mb-1">Tabla PI1: Escenarios de Pronóstico de Ingresantes por Programa y Matrícula Total IESTP (2026–2029)</h3>
+        <p class="text-xs text-slate-500 mb-4">Comparativa entre Escenario Conservador, Modelo Base Ponderado y Regresión Lineal (OLS)</p>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-center border-collapse">
             <thead>
               <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold">
-                <th class="p-3 text-left rounded-tl-lg">Año Ingreso</th>
+                <th class="p-3 text-left">Año Ingreso</th>
                 <th class="p-3">Base Egresados 5.° Sec. (t-1)</th>
                 <th class="p-3">Escenario Conservador</th>
                 <th class="p-3 bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">Modelo Base Ponderado (Ciclo I)</th>
                 <th class="p-3">Regresión OLS / Optimista</th>
                 <th class="p-3 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">Contabilidad (Ciclo I)</th>
                 <th class="p-3 bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300">Computación / APSTI (Ciclo I)</th>
-                <th class="p-3 rounded-tr-lg">Matrícula Total Proy. (Ciclos I, III, V)</th>
+                <th class="p-3">Matrícula Total Proy. (I, III, V)</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
@@ -432,87 +667,116 @@
         </div>
         <div class="acad-interpretation" x-html="interp.t4"></div>
       </div>
-    </section>
 
-    <!-- MÓDULO 4 -->
-    <section x-show="activeTab === 'fichas-metodologia'" x-transition.opacity.duration.300ms>
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border-2 border-indigo-500/30 shadow-sm mb-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Educación Superior Tecnológica</span>
-            <h2 class="text-lg font-extrabold mt-1">Ficha Oficial ESCALE: Instituto de Educación Superior Tecnológico Público de Nuñoa</h2>
-          </div>
-          <span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Cód. Modular: 1028554 · Local: 460332</span>
+      <!-- Tabla Histórica de Absorción Territorial -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <h3 class="text-base font-extrabold mb-1">Tabla PI2: Serie Histórica de Absorción Territorial Secundaria → IESTP (2015–2026)</h3>
+        <p class="text-xs text-slate-500 mb-3">Porcentaje de egresados de los 4 colegios secundarios de Nuñoa captados anualmente por el IESTP</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-center border-collapse">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800 font-bold">
+                <th class="p-2.5 text-left">Transición Interanual</th>
+                <th class="p-2.5">Egresados 5.° Sec. Nuñoa (t-1)</th>
+                <th class="p-2.5">Ingresantes Ciclo I IESTP (t)</th>
+                <th class="p-2.5">Tasa de Absorción Territorial</th>
+                <th class="p-2.5">Matrícula Total IESTP</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <template x-for="tr in iestpData.historicalTransitions" :key="tr.periodo">
+                <tr>
+                  <td class="p-2.5 text-left font-bold" x-text="tr.periodo"></td>
+                  <td class="p-2.5 font-mono" x-text="tr.egresados"></td>
+                  <td class="p-2.5 font-bold text-blue-600 dark:text-blue-400 font-mono" x-text="tr.ingresantes"></td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 font-bold font-mono" x-text="tr.tasa.toFixed(2) + '%'"></span></td>
+                  <td class="p-2.5 font-mono" x-text="tr.totalIestp"></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-1.5">
-            <p><strong class="text-slate-500">Director(a):</strong> Llanos Gonzales Orlando Tito</p>
-            <p><strong class="text-slate-500">Dirección:</strong> Jirón Huáscar 100, Nuñoa (Urbana)</p>
-            <p><strong class="text-slate-500">DRE / Gestión:</strong> DRE Puno (210000) · Pública directa</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-1.5">
-            <p><strong class="text-slate-500">Matrícula 2026:</strong> 149 estudiantes (53 H / 96 M)</p>
-            <p><strong class="text-slate-500">Por Ciclos 2026:</strong> Ciclo I: 51 | Ciclo III: 48 | Ciclo V: 50</p>
-            <p><strong class="text-slate-500">Programas de Estudio:</strong> Contabilidad y Computación / APSTI</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-1.5">
-            <p><strong class="text-slate-500">Docentes 2026:</strong> 17 docentes (creció desde 9 en 2015)</p>
-            <p><strong class="text-slate-500">Secciones 2026:</strong> 6 secciones (2 por ciclo impar)</p>
-            <p><strong class="text-slate-500">Carga Promedio:</strong> 24.83 alum./sección · 8.76 alum./doc.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
-        <template x-for="c in allColegios" :key="c.id">
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="font-extrabold text-sm" x-text="c.nombre"></h3>
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300" x-text="c.area"></span>
-            </div>
-            <div class="space-y-1.5 text-xs">
-              <div class="flex justify-between border-b border-dashed border-slate-200 dark:border-slate-800 pb-1">
-                <span class="text-slate-500">Código Modular / IE:</span>
-                <strong class="font-mono" x-text="c.codigoModular + ' / ' + c.codigoIE"></strong>
-              </div>
-              <div class="flex justify-between border-b border-dashed border-slate-200 dark:border-slate-800 pb-1">
-                <span class="text-slate-500">Director(a):</span>
-                <strong x-text="c.director"></strong>
-              </div>
-              <div class="flex justify-between border-b border-dashed border-slate-200 dark:border-slate-800 pb-1">
-                <span class="text-slate-500">Matrícula 2026 (H / M):</span>
-                <strong class="font-mono" x-text="c.historico.total[11] + ' (' + c.genero2026.totalH + 'H / ' + c.genero2026.totalM + 'M)'"></strong>
-              </div>
-              <div class="flex justify-between pb-1">
-                <span class="text-slate-500">Docentes / Secciones 2026:</span>
-                <strong class="font-mono" x-text="c.historico.docentes[11] + ' doc. / ' + c.historico.secciones[11] + ' sec.'"></strong>
-              </div>
-            </div>
-            <p class="mt-3 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 text-[11px] text-slate-600 dark:text-slate-400" x-text="c.observaciones"></p>
-          </div>
-        </template>
-      </div>
-
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <h3 class="text-base font-extrabold mb-3">📐 Fundamentación Matemática y Econométrica del Observatorio</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700">
-            <h4 class="font-extrabold text-blue-600 dark:text-blue-400 mb-1.5">1. Flujo de Cohortes en Educación Secundaria</h4>
-            <p class="mb-2">Estima las tasas de promoción intergrado r(g→g+1) ponderando el trienio reciente (2023–2026) frente a la serie histórica completa (2015–2026):</p>
-            <code class="block p-2.5 rounded bg-white dark:bg-slate-900 font-mono text-[11px] border border-slate-200 dark:border-slate-700">
-              r(g→g+1) = w · Prom_Reciente(M[g+1,t+1]/M[g,t]) + (1-w) · Prom_Histórico
-            </code>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700">
-            <h4 class="font-extrabold text-indigo-600 dark:text-indigo-400 mb-1.5">2. Tasa de Absorción Territorial Secundaria → IESTP</h4>
-            <p class="mb-2">Modela los ingresantes al Ciclo I del IESTP Nuñoa en función de los egresados de 5.° grado del distrito en el año anterior (r = 0.6546, p = 0.0400):</p>
-            <code class="block p-2.5 rounded bg-white dark:bg-slate-900 font-mono text-[11px] border border-slate-200 dark:border-slate-700">
-              Ingresantes_IESTP(t) = α_calibrada · Egresados_5Sec(t-1)
-            </code>
-          </div>
-        </div>
+        <div class="acad-interpretation" x-html="interp.t3"></div>
       </div>
     </section>
+
+    <!-- =========================================================================
+         SECCIÓN 4: ESTUDIO DE PREDICCIÓN (INFORME CIENTÍFICO COMPLETO EN TEXTO)
+         ========================================================================= -->
+    <section x-show="activeTab === 'estudio'" x-transition.opacity.duration.250ms>
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm study-article max-w-5xl mx-auto">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-5 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Informe Técnico-Científico Completo</span>
+            <button onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i> Imprimir / Guardar PDF
+            </button>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
+            Estudio Demográfico, Prospectivo y de Articulación Territorial entre la Educación Secundaria y el Instituto de Educación Superior Tecnológico Público de Nuñoa (2015–2029)
+          </h2>
+          <p class="text-xs text-slate-500 mt-2">
+            <strong>Autor:</strong> Ing. Julio Cesar Carpio Ticona · <strong>Fuente Primaria:</strong> Estadística de la Calidad Educativa (ESCALE – MINEDU) · <strong>Ámbito:</strong> Distrito de Nuñoa, Provincia de Melgar, Región Puno.
+          </p>
+        </div>
+
+        <h3>1. Resumen Ejecutivo y Propósito del Estudio</h3>
+        <p>
+          El presente estudio analiza de manera integral doce años de evidencia censal oficial (<strong>2015–2026</strong>) correspondiente a las cuatro instituciones educativas de nivel secundario del distrito de Nuñoa —<strong>IE Túpac Amaru</strong> (Cód. Mod. 0239517), <strong>IE Técnico Industrial Nuñoa</strong> (Cód. Mod. 1025055), <strong>IE Domingo Savio</strong> (Cód. Mod. 1580182) e <strong>IE Pasanacollo</strong> (Cód. Mod. 1580646)— y establece su articulación prospectiva con el <strong>Instituto de Educación Superior Tecnológico Público de Nuñoa (IESTP Nuñoa, Cód. Mod. 1028554)</strong> en sus dos programas de estudio vigentes: <em>Contabilidad</em> y <em>Computación e Informática / Arquitectura de Plataformas y Servicios de Tecnologías de la Información (APSTI)</em>.
+        </p>
+        <p>
+          Los hallazgos demuestran que, si bien el distrito atravesó una contracción demográfica escolar del <strong>45.5 %</strong> entre 2015 y 2026 (pasando de 1,125 a 613 estudiantes en secundaria), el IESTP Nuñoa logró compensar parcialmente dicha reducción mediante un incremento significativo en su <strong>tasa de absorción territorial</strong>, la cual pasó de un promedio histórico de <strong>40.22 %</strong> a un nivel reciente de <strong>44.46 % (2024–2026)</strong>. Asimismo, el análisis de cohortes revela un <strong>repunte transitorio de egresados de 5.° grado de secundaria en 2027 (136 egresados frente a 121 en 2026)</strong>, lo que generará una ventana de crecimiento en la demanda de ingresantes al IESTP Nuñoa para el periodo académico <strong>2028 (58 ingresantes proyectados)</strong>.
+        </p>
+
+        <h3>2. Metodología Matemática y Econométrica</h3>
+        <p>
+          Para evitar las distorsiones propias de una extrapolación lineal simple sobre poblaciones pequeñas, se diseñó un modelo híbrido estructurado en tres etapas:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <strong class="block text-blue-700 dark:text-blue-300 mb-1">Etapa I: Flujo de Cohortes Secundarias</strong>
+            Calcula las tasas reales de transición intergrado $r(g 	o g+1)$ combinando el comportamiento del trienio reciente (2023–2026) con la serie histórica (2015–2026) mediante un factor de ponderación calibrable ($w = 0.60$).
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <strong class="block text-teal-700 dark:text-teal-300 mb-1">Etapa II: Deserción Aparente Interanual</strong>
+            Estima la merma neta anual de estudiantes que cursan de 1.° a 4.° grado en el año $t$ y no aparecen matriculados en los grados 2.° a 5.° en el año $t+1$, reflejando migración familiar y abandono escolar.
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <strong class="block text-indigo-700 dark:text-indigo-300 mb-1">Etapa III: Absorción Territorial IESTP</strong>
+            Vincula los egresados de 5.° grado del año $t-1$ con los ingresantes al Ciclo I del IESTP en el año $t$ ($r = 0.6546, p = 0.0400$) y proyecta los Ciclos III y V mediante tasas reales de retención interna (81.81 % y 92.68 %).
+          </div>
+        </div>
+
+        <h3>3. Diagnóstico Demográfico y Proyección de los Colegios Secundarios (2015–2028)</h3>
+        <p>
+          <strong>a) Contracción demográfica diferenciada por institución:</strong> Entre 2015 y 2026, la <strong>IE Túpac Amaru</strong> experimentó la mayor reducción absoluta y relativa (-58.0 %, descendiendo de 610 a 256 alumnos), seguida de la <strong>IE Técnico Industrial Nuñoa</strong> (-51.4 %, de 278 a 135 alumnos) y la rural <strong>IE Pasanacollo</strong> (-27.0 %, de 74 a 54 alumnos). En contraste, la <strong>IE Domingo Savio</strong> registró un crecimiento neto del +3.1 % en el decenio (de 163 a 168 alumnos), consolidándose como el segundo colegio más poblado del distrito.
+        </p>
+        <p>
+          <strong>b) Pronóstico de matrícula y deserción (2027–2028):</strong> Bajo el escenario base ponderado, la matrícula secundaria distrital se situará en <strong>593 estudiantes en 2027</strong> y <strong>556 estudiantes en 2028</strong>. La deserción aparente interanual se estima en aproximadamente <strong>18 estudiantes en 2026→2027 (3.7 %)</strong> y <strong>14 estudiantes en 2027→2028 (3.0 %)</strong>, concentrándose principalmente en el tránsito de 1.° a 2.° grado y de 3.° a 4.° grado.
+        </p>
+        <p>
+          <strong>c) Dotación docente y oportunidad pedagógica:</strong> Mientras la población estudiantil disminuyó, la plana docente secundaria del distrito aumentó de <strong>86 docentes en 2015 a 98 docentes en 2026 (+14.0 %)</strong>, con 44 secciones operativas. Esto ha reducido la carga promedio a <strong>13.9 alumnos por sección</strong> y <strong>6.3 alumnos por docente</strong>, generando condiciones óptimas para programas de tutoría y orientación vocacional personalizada.
+        </p>
+
+        <h3>4. Articulación y Pronóstico de Ingresantes al IESTP Nuñoa (2027–2029)</h3>
+        <p>
+          El análisis estadístico confirma una correlación positiva significativa (<strong>r = 0.6546, p = 0.0400</strong>) entre el número de egresados de 5.° grado de secundaria del distrito de Nuñoa y los estudiantes matriculados en el Ciclo I del IESTP Nuñoa al año siguiente. De acuerdo con el modelo calibrado (tasa de absorción del <strong>42.77 %</strong>):
+        </p>
+        <ul class="list-disc pl-6 space-y-1.5 text-sm my-3">
+          <li><strong>Periodo Académico 2027:</strong> A partir de los <strong>121 egresados de 2026</strong>, se proyectan <strong>52 ingresantes al Ciclo I</strong> (rango conservador–optimista: 49 a 57 estudiantes), distribuidos en <strong>26 ingresantes para Contabilidad</strong> y <strong>26 para Computación e Informática / APSTI</strong>, alcanzando una matrícula total institucional de <strong>140 estudiantes</strong> (Ciclo I: 52, Ciclo III: 42, Ciclo V: 46).</li>
+          <li><strong>Periodo Académico 2028 (Año de Rebote Demográfico):</strong> Gracias a la promoción numerosa de 4.° grado de 2026 (142 estudiantes), en 2027 egresarán <strong>136 jóvenes de 5.° de secundaria</strong>. Esto impulsará los ingresos al IESTP en 2028 hasta <strong>58 nuevos estudiantes</strong> (<strong>29 en Contabilidad</strong> y <strong>29 en Computación / APSTI</strong>), con una matrícula total proyectada de <strong>139 estudiantes</strong>.</li>
+          <li><strong>Periodo Académico 2029:</strong> Con una base estimada de <strong>120 egresados en 2028</strong>, se proyectan <strong>51 ingresantes al Ciclo I</strong> (26 en Contabilidad y 25 en Computación / APSTI) y una matrícula total institucional de <strong>142 estudiantes</strong> (Ciclo I: 51, Ciclo III: 47, Ciclo V: 44).</li>
+        </ul>
+
+        <h3>5. Recomendaciones Estratégicas de Gestión Educativa</h3>
+        <ol class="list-decimal pl-6 space-y-2 text-sm my-3">
+          <li><strong>Articulación Directa con el Semillero Técnico (IE Técnico Industrial Nuñoa):</strong> En 2027 la IE Técnico Industrial Nuñoa incrementará sus egresados de 25 a 35 estudiantes. Se recomienda suscribir un convenio específico de pasantías en laboratorios de cómputo y talleres vocacionales para captar directamente a dichos egresados hacia el programa <strong>APSTI</strong>.</li>
+          <li><strong>Cierre de Brecha de Género en Carreras Tecnológicas:</strong> Dado que el <strong>64.4 %</strong> del alumnado del IESTP Nuñoa en 2026 son mujeres (96 mujeres frente a 53 varones), mientras que en secundaria existe equilibrio de género (52.7 % varones), se sugiere implementar campañas de orientación vocacional dirigidas a jóvenes varones del distrito y comunidades rurales (Pasanacollo) para evitar su migración temprana fuera de Melgar.</li>
+          <li><strong>Sostenibilidad de Secciones y Plana Docente:</strong> Con una proyección estable de <strong>139 a 142 estudiantes totales</strong> entre 2027 y 2029 y 6 secciones operativas (2 por ciclo), el IESTP Nuñoa mantendrá un promedio óptimo de <strong>23.2 a 23.7 estudiantes por aula</strong>, asegurando las metas de atención exigidas por el MINEDU para el licenciamiento y la calidad educativa.</li>
+        </ol>
+      </div>
+    </section>
+
   </main>
 
   <footer class="border-t border-slate-200 dark:border-slate-800 py-6 mt-10 text-center text-xs text-slate-500">
