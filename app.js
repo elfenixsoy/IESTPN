@@ -82,6 +82,7 @@ function computeSecondaryModel(colegio, weightRecent, scenario) {
     nombre: colegio.nombre,
     nombreCorto: colegio.nombreCorto,
     area: colegio.area,
+    genero2026: colegio.genero2026,
     total2015: h.total[0],
     total2026: h.total[11],
     grades2026: [h.g1[11], h.g2[11], h.g3[11], h.g4[11], h.g5[11]],
@@ -93,6 +94,7 @@ function computeSecondaryModel(colegio, weightRecent, scenario) {
     drop2028,
     rateDrop2027: (drop2027 / base26_1_4) * 100,
     rateDrop2028: (drop2028 / base27_1_4) * 100,
+    historico: h,
     historicoTotal: h.total,
     docentesSeries: h.docentes,
     seccionesSeries: h.secciones,
@@ -108,7 +110,8 @@ function computeSecondaryModel(colegio, weightRecent, scenario) {
 function observatorioApp() {
   return {
     darkMode: false,
-    activeTab: "sec-matricula",
+    activeTab: "colegios",
+    predMenuOpen: false,
     selectedSchool: "ALL",
     scenario: "base",
     weightPct: 60,
@@ -116,11 +119,25 @@ function observatorioApp() {
     allColegios: ESCALE_DB.colegios,
     allSecModels: [],
     activeSecModels: [],
+    colAnnualRows: [],
+    iestpAnnualRows: [],
+    colDemo: {
+      hombres2026: 323,
+      mujeres2026: 290,
+      pctSexo2026: "52.7% H / 47.3% M",
+      doc2015: 86,
+      sec2015: 47,
+      doc2026: 98,
+      sec2026: 44,
+      alumDoc2026: "6.3",
+      alumSec2026: "13.9"
+    },
     kpis: {
       sec2026: "613",
       secDeltaHist: "-45.5% vs. 2015",
       secProjPair: "593 → 556",
       secDeltaProj: "-57 alum. (-9.3%)",
+      totalDrop2628: 32,
       egresados2026: 121,
       egresados2027: 136,
       iestpIng2027: 52,
@@ -128,7 +145,11 @@ function observatorioApp() {
       comp2027: 26,
       iestpIng2028: 58,
       contab2028: 29,
-      comp2028: 29
+      comp2028: 29,
+      iestpIng2029: 51,
+      contab2029: 26,
+      comp2029: 25,
+      iestpTot27_29: "140 → 139 → 142"
     },
     iestpData: {
       tasaCalibrada: 0.4277,
@@ -137,21 +158,30 @@ function observatorioApp() {
       seriesChart: {}
     },
     interp: {
-      g1: "", g2: "", t1: "",
-      g3: "", g4: "", t2: "",
-      g5: "", g6: "", g7: "", t3: "", t4: ""
+      col1: "", col2: "", col3: "", col4: "", colT1: "",
+      iestp1: "", iestp2: "", iestp3: "", iestpT1: "",
+      g1: "", g2: "", t1: "", g3: "", t2: "",
+      g5: "", g6: "", t3: "", t4: ""
     },
 
     initApp() {
-      AOS.init({ duration: 600, once: true });
+      if (typeof AOS !== "undefined") {
+        try { AOS.init({ duration: 550, once: true }); } catch (e) {}
+      }
       this.recompute();
-      this.$nextTick(() => lucide.createIcons());
+      this.$nextTick(() => {
+        if (typeof lucide !== "undefined") {
+          try { lucide.createIcons(); } catch (e) {}
+        }
+      });
     },
 
     toggleDark() {
       this.darkMode = !this.darkMode;
       this.$nextTick(() => {
-        lucide.createIcons();
+        if (typeof lucide !== "undefined") {
+          try { lucide.createIcons(); } catch (e) {}
+        }
         this.renderCharts();
       });
     },
@@ -159,7 +189,9 @@ function observatorioApp() {
     switchTab(tabId) {
       this.activeTab = tabId;
       this.$nextTick(() => {
-        lucide.createIcons();
+        if (typeof lucide !== "undefined") {
+          try { lucide.createIcons(); } catch (e) {}
+        }
         this.renderCharts();
       });
     },
@@ -179,10 +211,88 @@ function observatorioApp() {
       const diff2628 = s28 - s26;
       const pct2628 = ((diff2628 / s26) * 100).toFixed(1);
 
+      const h26 = this.activeSecModels.reduce((a, b) => a + b.genero2026.totalH, 0);
+      const m26 = this.activeSecModels.reduce((a, b) => a + b.genero2026.totalM, 0);
+      const d15 = this.activeSecModels.reduce((a, b) => a + b.docentesSeries[0], 0);
+      const sec15 = this.activeSecModels.reduce((a, b) => a + b.seccionesSeries[0], 0);
+      const d26 = this.activeSecModels.reduce((a, b) => a + b.docentes2026, 0);
+      const sec26 = this.activeSecModels.reduce((a, b) => a + b.secciones2026, 0);
+
+      this.colDemo = {
+        hombres2026: h26,
+        mujeres2026: m26,
+        pctSexo2026: `${((h26 / s26) * 100).toFixed(1)}% H / ${((m26 / s26) * 100).toFixed(1)}% M`,
+        doc2015: d15,
+        sec2015: sec15,
+        doc2026: d26,
+        sec2026: sec26,
+        alumDoc2026: (s26 / d26).toFixed(1),
+        alumSec2026: (s26 / sec26).toFixed(1)
+      };
+
       this.kpis.sec2026 = s26.toLocaleString("es-PE");
       this.kpis.secDeltaHist = `${pctHist}% vs. 2015 (${s15})`;
       this.kpis.secProjPair = `${s27} → ${s28}`;
       this.kpis.secDeltaProj = `Var. 26–28: ${diff2628 >= 0 ? "+" : ""}${diff2628} (${pct2628}%)`;
+      this.kpis.totalDrop2628 = this.activeSecModels.reduce((a, b) => a + b.drop2027 + b.drop2028, 0);
+
+      // Build annual rows for Colegios (2015-2026)
+      const years = ESCALE_DB.metadata.periodoHistorico;
+      let prevTot = null;
+      this.colAnnualRows = years.map((yr, idx) => {
+        const sumField = (key) => {
+          const vals = this.activeSecModels.map((m) => m.historico[key][idx]).filter((v) => v !== null);
+          return vals.length ? vals.reduce((a, b) => a + b, 0) : null;
+        };
+        const g1 = sumField("g1");
+        const g2 = sumField("g2");
+        const g3 = sumField("g3");
+        const g4 = sumField("g4");
+        const g5 = sumField("g5");
+        const tot = sumField("total");
+        const doc = sumField("docentes");
+        const sec = sumField("secciones");
+
+        let varPct = "Base 2015";
+        if (idx > 0) {
+          if (tot !== null && prevTot !== null) {
+            const p = (((tot - prevTot) / prevTot) * 100).toFixed(1);
+            varPct = `${p > 0 ? "+" : ""}${p}%`;
+          } else {
+            varPct = "—";
+          }
+        }
+        if (tot !== null) prevTot = tot;
+
+        return {
+          anio: yr,
+          g1: g1 !== null ? g1 : "N/D",
+          g2: g2 !== null ? g2 : "N/D",
+          g3: g3 !== null ? g3 : "N/D",
+          g4: g4 !== null ? g4 : "N/D",
+          g5: g5 !== null ? g5 : "N/D",
+          total: tot !== null ? tot : "N/D (Sin reporte)",
+          varPct,
+          docentes: doc !== null ? doc : "N/D",
+          secciones: sec !== null ? sec : "N/D",
+          alumDoc: (tot !== null && doc) ? (tot / doc).toFixed(1) : "—",
+          alumSec: (tot !== null && sec) ? (tot / sec).toFixed(1) : "—"
+        };
+      });
+
+      // Build annual rows for IESTP (2015-2026)
+      const instH = ESCALE_DB.instituto.historico;
+      this.iestpAnnualRows = years.map((yr, idx) => ({
+        anio: yr,
+        c1: instH.cicloI[idx],
+        c3: instH.cicloIII[idx],
+        c5: instH.cicloV[idx],
+        total: instH.total[idx],
+        docentes: instH.docentes[idx],
+        secciones: instH.secciones[idx],
+        alumDoc: (instH.total[idx] / instH.docentes[idx]).toFixed(2),
+        alumSec: (instH.total[idx] / instH.secciones[idx]).toFixed(2)
+      }));
 
       const eg2026Dist = this.allSecModels.reduce((a, b) => a + b.grades2026[4], 0);
       const eg2027Dist = this.allSecModels.reduce((a, b) => a + b.grades2027[4], 0);
@@ -195,7 +305,9 @@ function observatorioApp() {
       this.buildInterpretations(s15, s26, s27, s28, eg2026Dist, eg2027Dist, eg2028Dist);
 
       this.$nextTick(() => {
-        lucide.createIcons();
+        if (typeof lucide !== "undefined") {
+          try { lucide.createIcons(); } catch (e) {}
+        }
         this.renderCharts();
       });
     },
@@ -230,7 +342,6 @@ function observatorioApp() {
       const tasaCalib = (w * meanRec + (1 - w) * meanHist) * factorEsc;
 
       const pContab = this.splitContab / 100;
-
       const r13 = 0.8181;
       const r35 = 0.9268;
 
@@ -263,6 +374,10 @@ function observatorioApp() {
       this.kpis.iestpIng2028 = ing2028;
       this.kpis.contab2028 = c28;
       this.kpis.comp2028 = m28;
+      this.kpis.iestpIng2029 = ing2029;
+      this.kpis.contab2029 = c29;
+      this.kpis.comp2029 = m29;
+      this.kpis.iestpTot27_29 = `${tot_2027} → ${tot_2028} → ${tot_2029}`;
 
       const c26Real = Math.round(51 * pContab), m26Real = 51 - c26Real;
 
@@ -322,12 +437,7 @@ function observatorioApp() {
           ingFuture: [51, ing2027, ing2028, ing2029],
           careersYears: ["2026 (Real)", "2027 (Proy.)", "2028 (Proy.)", "2029 (Proy.)"],
           contabSeries: [c26Real, c27, c28, c29],
-          compSeries: [m26Real, m27, m28, m29],
-          cyclesYears: [...years, 2027, 2028],
-          c1All: [...inst.cicloI, ing2027, ing2028],
-          c3All: [...inst.cicloIII, c3_2027, c3_2028],
-          c5All: [...inst.cicloV, c5_2027, c5_2028],
-          docAll: [...inst.docentes, 17, 17]
+          compSeries: [m26Real, m27, m28, m29]
         }
       };
     },
@@ -336,35 +446,55 @@ function observatorioApp() {
       const isAll = this.selectedSchool === "ALL";
       const m0 = this.activeSecModels[0];
 
+      // Colegios
+      this.interp.col1 = isAll
+        ? `<strong class="title">Análisis Demográfico (2015–2026)</strong>Entre 2015 y 2026, la matrícula secundaria de Nuñoa disminuyó un <strong>45.5 %</strong> (de 1,125 a ${s26} estudiantes), explicada principalmente por la contracción de la IE Túpac Amaru (-58.0 %) y la IE Técnico Industrial (-51.4 %), mientras Domingo Savio creció +3.1 %.`
+        : `<strong class="title">Análisis Demográfico — ${m0.nombre}</strong>La ${m0.nombre} (${m0.area}) registró ${m0.total2015} alumnos en 2015 y ${m0.total2026} en 2026, reflejando una variación acumulada de ${(((m0.total2026 - m0.total2015) / m0.total2015) * 100).toFixed(1)} %.`;
+
+      this.interp.col2 = `<strong class="title">Evolución por Grados de Estudio</strong>El seguimiento longitudinal muestra que las cohortes de ingreso (1.° grado) se redujeron de 239 estudiantes en 2015 a <strong>121 en 2026</strong>, aunque el grupo de 4.° grado en 2026 (142 estudiantes) mantiene una base sólida de egreso para 2027.`;
+
+      this.interp.col3 = `<strong class="title">Capacidad Instalada Docente y Secciones</strong>A pesar de la menor población escolar, la dotación docente distrital se incrementó de <strong>86 a 98 docentes (+14.0 %)</strong> y las secciones se consolidaron en 44 aulas, logrando un ratio de <strong>13.9 alumnos/sección</strong>.`;
+
+      this.interp.col4 = `<strong class="title">Equidad de Género en Educación Secundaria (2026)</strong>En 2026 la matrícula secundaria distrital presenta un ligero predominio masculino (<strong>323 hombres [52.7 %] vs. 290 mujeres [47.3 %]</strong>), destacando la paridad exacta en la IE rural Pasanacollo (27 H / 27 M).`;
+
+      this.interp.colT1 = `<strong class="title">Nota Metodológica de la Serie ESCALE</strong>Para el año censal 2022, las fichas oficiales de Túpac Amaru y Técnico Industrial no reportan registros, por lo que en el consolidado distrital dicho año figura como sin reporte completo, retomándose la serie íntegra entre 2023 y 2026.`;
+
+      // IESTP
+      this.interp.iestp1 = `<strong class="title">Comportamiento Histórico de Ciclos (2015–2026)</strong>El IESTP Nuñoa alcanzó su pico histórico en <strong>2018 (204 estudiantes)</strong> y mantuvo una estabilidad notable entre 2022 y 2025 (~171 estudiantes), situándose en <strong>149 estudiantes en 2026</strong> (Ciclo I: 51, Ciclo III: 48, Ciclo V: 50).`;
+
+      this.interp.iestp2 = `<strong class="title">Composición por Sexo en Educación Superior (2026)</strong>A diferencia de secundaria, en el IESTP Nuñoa predomina ampliamente la población femenina: <strong>96 mujeres (64.4 %) frente a 53 hombres (35.6 %)</strong>, tendencia sostenida en los tres ciclos académicos.`;
+
+      this.interp.iestp3 = `<strong class="title">Expansión Docente y Carga Académica</strong>La plana docente del IESTP casi se duplicó en una década (de 9 docentes en 2015 a <strong>17 docentes en 2026</strong>), atendiendo 6 secciones estables (2 por ciclo: Contabilidad y Computación / APSTI) con un promedio de <strong>24.83 alumnos/sección</strong>.`;
+
+      this.interp.iestpT1 = `<strong class="title">Auditoría Censal ESCALE IESTP Nuñoa</strong>El registro de 12 secciones en 2022 corresponde a una duplicación censal puntual en el padrón ESCALE; estructuralmente el instituto opera con 6 secciones activas en el semestre impar.`;
+
+      // Predicción Colegios
       this.interp.g1 = isAll
-        ? `<strong class="title">Interpretación Académica — Serie Histórica y Pronóstico Secundario Distrital</strong>Entre 2015 y 2026, la matrícula secundaria de los cuatro colegios de Nuñoa cayó un <strong>45.5 %</strong> (de 1,125 a ${s26} estudiantes), impulsada por la contracción demográfica en la IE Túpac Amaru (-58.0 %). Para <strong>2027 y 2028</strong> el modelo proyecta una desaceleración hacia <strong>${s27}</strong> y <strong>${s28} estudiantes</strong>, configurando un piso demográfico más estable.`
-        : `<strong class="title">Interpretación Académica — Trayectoria de ${m0.nombre}</strong>La ${m0.nombre} (${m0.area}) pasó de ${m0.total2015} alumnos en 2015 a ${m0.total2026} en 2026. Bajo los parámetros seleccionados, se proyectan <strong>${m0.total2027} estudiantes en 2027</strong> y <strong>${m0.total2028} en 2028</strong>.`;
+        ? `<strong class="title">Pronóstico Secundario Distrital (2027–2028)</strong>Para 2027 y 2028 el modelo proyecta <strong>${s27}</strong> y <strong>${s28} estudiantes</strong> respectivamente, evidenciando una desaceleración de la caída demográfica distrital.`
+        : `<strong class="title">Pronóstico — ${m0.nombre}</strong>Se proyectan <strong>${m0.total2027} estudiantes en 2027</strong> y <strong>${m0.total2028} en 2028</strong> bajo el escenario ${this.scenario}.`;
 
-      this.interp.g2 = `<strong class="title">Interpretación Académica — Estructura Piramidal y Egresados de 5.° Grado</strong>El análisis por grados revela un dato estratégico para la educación superior: mientras la matrícula total disminuye, la cohorte que cursa 4.° grado en 2026 (142 alumnos) generará un <strong>repunte de egresados de 5.° grado en 2027 (${eg27} estudiantes frente a ${eg26} en 2026)</strong>, ampliando temporalmente la demanda potencial para el IESTP Nuñoa en 2028.`;
+      this.interp.g2 = `<strong class="title">Repunte Estratégico de Egresados en 2027</strong>La cohorte de 4.° grado de 2026 (142 alumnos) generará un incremento de egresados de 5.° grado en 2027 (<strong>${eg27} egresados frente a ${eg26} en 2026</strong>), ampliando la demanda potencial hacia el IESTP Nuñoa en 2028.`;
 
-      this.interp.t1 = `<strong class="title">Interpretación Académica — Balance de Flujo Grado por Grado</strong>La IE Túpac Amaru concentra el <strong>41.8 %</strong> de la matrícula secundaria en 2026 (256 alumnos) y aporta el mayor volumen de egresados de 5.° grado (50 en 2026). Por su parte, la IE Técnico Industrial Nuñoa pasará de 25 egresados en 2026 a <strong>35 egresados en 2027</strong>, constituyendo el principal semillero técnico del distrito.`;
+      this.interp.g3 = `<strong class="title">Deserción Aparente Interanual</strong>Se estima una merma neta distrital de <strong>${this.activeSecModels.reduce((a,b)=>a+b.drop2027,0)} estudiantes en 2026→2027</strong> y <strong>${this.activeSecModels.reduce((a,b)=>a+b.drop2028,0)} en 2027→2028</strong> (~3.0 % anual), vinculada a migración hacia capitales provinciales.`;
 
-      this.interp.g3 = `<strong class="title">Interpretación Académica — Deserción Aparente Interanual</strong>El sistema estima una pérdida neta distrital de <strong>${this.activeSecModels.reduce((a,b)=>a+b.drop2027,0)} estudiantes</strong> en 2026→2027 y <strong>${this.activeSecModels.reduce((a,b)=>a+b.drop2028,0)}</strong> en 2027→2028 (~3.0 % anual), asociada principalmente a migración familiar hacia capitales provinciales (Ayaviri, Juliaca) y transición laboral temprana.`;
+      this.interp.t1 = `<strong class="title">Balance por Institución</strong>La IE Túpac Amaru aporta el 41.8 % de la matrícula secundaria (256 alumnos en 2026), mientras que la IE Técnico Industrial incrementará sus egresados de 25 a <strong>35 en 2027</strong>.`;
 
-      this.interp.g4 = `<strong class="title">Interpretación Académica — Dotación Docente y Carga por Aula</strong>A pesar de la reducción del alumnado desde 2015, la plana docente secundaria creció de <strong>86 a 98 docentes (+14.0 %)</strong> y las secciones se estabilizaron en 44 aulas, reduciendo la carga promedio a <strong>13.9 alumnos/sección</strong> y <strong>6.3 alumnos/docente</strong>, condiciones favorables para la tutoría personalizada.`;
+      this.interp.t2 = `<strong class="title">Eficiencia Terminal por Cohortes</strong>Las promociones quinquenales muestran tasas de retención interna superiores al 75 % en los últimos años, con micro-cohortes estables en el ámbito rural (Pasanacollo).`;
 
-      this.interp.t2 = `<strong class="title">Interpretación Académica — Eficiencia Terminal por Cohortes Quinquenales</strong>Las cohortes que atravesaron el periodo 2020–2024 sufrieron mermas acumuladas de hasta 31 % en zonas urbanas. En la cohorte 2022–2026, Domingo Savio registra una reducción del 23.9 % (de 46 a 35 alumnos), mientras Pasanacollo opera con micro-cohortes rurales de 7 a 16 estudiantes por aula.`;
+      // Predicción IESTP
+      this.interp.g5 = `<strong class="title">Articulación Secundaria → IESTP (r = 0.6546, p = 0.0400)</strong>La correlación significativa entre egresados de Nuñoa e ingresantes al IESTP permite proyectar <strong>${this.kpis.iestpIng2027} ingresantes en 2027</strong>, un rebote a <strong>${this.kpis.iestpIng2028} en 2028</strong> y <strong>${this.kpis.iestpIng2029} en 2029</strong>.`;
 
-      this.interp.g5 = `<strong class="title">Interpretación Académica — Correlación Secundaria → IESTP Nuñoa (r = 0.6546, p = 0.0400)</strong>Existe una correlación positiva estadísticamente significativa entre los egresados de secundaria de Nuñoa y los ingresantes al Ciclo I del IESTP. Aunque los egresados cayeron 42.1 % desde 2015, el instituto <strong>elevó su tasa de absorción territorial al 44.46 % en 2024–2026</strong>, amortiguando la caída demográfica. En 2028 se proyecta un rebote a <strong>${this.kpis.iestpIng2028} ingresantes</strong> gracias a la promoción de 136 egresados de 2027.`;
+      this.interp.g6 = `<strong class="title">Distribución por Programas de Estudio</strong>Bajo una proporción calibrada de <strong>${this.splitContab}% Contabilidad / ${100 - this.splitContab}% Computación (APSTI)</strong>, se esperan <strong>${this.kpis.contab2027} y ${this.kpis.comp2027} ingresantes en 2027</strong>, subiendo a <strong>${this.kpis.contab2028} y ${this.kpis.comp2028} en 2028</strong>.`;
 
-      this.interp.g6 = `<strong class="title">Interpretación Académica — Distribución por Programas: Contabilidad vs. Computación / APSTI</strong>Con una participación calibrada de <strong>${this.splitContab}% / ${100 - this.splitContab}%</strong>, se proyectan <strong>${this.kpis.contab2027} ingresantes en Contabilidad</strong> y <strong>${this.kpis.comp2027} en Computación/APSTI para 2027</strong>, elevándose a <strong>${this.kpis.contab2028} y ${this.kpis.comp2028} respectivamente en 2028</strong>. Dado que el 64.4 % del alumnado actual del IESTP son mujeres, existe una brecha significativa para captar egresados varones de la IE Técnico Industrial hacia APSTI.`;
+      this.interp.t3 = `<strong class="title">Evolución de la Tasa de Absorción Territorial</strong>El instituto elevó su captación distrital desde el 31.7 % en 2016 hasta un promedio reciente de <strong>44.46 % (2024–2026)</strong>, compensando la caída demográfica escolar.`;
 
-      this.interp.g7 = `<strong class="title">Interpretación Académica — Retención Interna y Plana Docente del IESTP Nuñoa</strong>El instituto exhibe una sólida retención interna del <strong>81.81 % entre Ciclo I y III</strong> y del <strong>92.68 % entre Ciclo III y V</strong>, junto con una duplicación de su plana docente (de 9 docentes en 2015 a <strong>17 docentes en 2026</strong>) para atender las 6 secciones activas (24.83 alumnos/aula).`;
-
-      this.interp.t3 = `<strong class="title">Interpretación Académica — Dinámica de la Tasa de Absorción Territorial</strong>El pico máximo de absorción distrital se alcanzó en <strong>2023→2024 (47.89 %)</strong>, estabilizándose en torno al <strong>42.7 % – 42.9 %</strong> en 2025 y 2026. Mantener tasas superiores al 44 % mediante convenios con los colegios secundarios garantiza la sostenibilidad de las dos secciones de ingreso.`;
-
-      this.interp.t4 = `<strong class="title">Interpretación Académica — Escenarios de Planificación Institucional (2027–2029)</strong>Bajo el Modelo Base Ponderado, la matrícula total del IESTP Nuñoa (Ciclos I, III y V) se situará en <strong>140 estudiantes en 2027</strong>, <strong>139 en 2028</strong> y <strong>142 en 2029</strong>, manteniendo un tamaño óptimo de aula de ~23 a 24 estudiantes por sección en ambos programas de estudio.`;
+      this.interp.t4 = `<strong class="title">Sostenibilidad Institucional (2027–2029)</strong>La matrícula total proyectada del IESTP se mantiene estable en torno a <strong>140–142 estudiantes</strong>, garantizando ~23.5 alumnos por sección en los tres ciclos.`;
     },
 
     renderCharts() {
       const mode = this.darkMode ? "dark" : "light";
-      const yearsAll = [...ESCALE_DB.metadata.periodoHistorico, ...ESCALE_DB.metadata.periodoProySec];
       const yearsHist = ESCALE_DB.metadata.periodoHistorico;
+      const yearsAllSec = [...yearsHist, ...ESCALE_DB.metadata.periodoProySec];
       const palette = ["#2563eb", "#dc2626", "#d97706", "#0d9488"];
 
       const mountChart = (id, opts) => {
@@ -375,131 +505,216 @@ function observatorioApp() {
         charts[id].render();
       };
 
-      mountChart("#chartSecTrend", {
-        chart: { type: "line", height: 320, toolbar: { show: false }, background: "transparent" },
-        theme: { mode },
-        colors: palette,
-        stroke: { width: 3, curve: "smooth" },
-        markers: { size: 4 },
-        series: this.activeSecModels.map((m) => ({
-          name: m.nombreCorto,
-          data: [...m.historicoTotal, m.total2027, m.total2028]
-        })),
-        xaxis: { categories: yearsAll },
-        annotations: {
-          xaxis: [{ x: 2026, borderColor: "#f59e0b", label: { text: "Proyección", style: { color: "#fff", background: "#d97706" } } }]
-        },
-        legend: { position: "bottom" }
-      });
+      // 1. Gráficos Tab COLEGIOS
+      if (this.activeTab === "colegios") {
+        mountChart("#chartColHistTotal", {
+          chart: { type: "line", height: 320, toolbar: { show: false }, background: "transparent" },
+          theme: { mode },
+          colors: palette,
+          stroke: { width: 3, curve: "smooth" },
+          markers: { size: 4 },
+          series: this.activeSecModels.map((m) => ({ name: m.nombreCorto, data: m.historicoTotal })),
+          xaxis: { categories: yearsHist },
+          legend: { position: "bottom" }
+        });
 
-      const g26 = [0,1,2,3,4].map((i) => this.activeSecModels.reduce((a,b) => a + b.grades2026[i], 0));
-      const g27 = [0,1,2,3,4].map((i) => this.activeSecModels.reduce((a,b) => a + b.grades2027[i], 0));
-      const g28 = [0,1,2,3,4].map((i) => this.activeSecModels.reduce((a,b) => a + b.grades2028[i], 0));
+        const getGradeSeries = (gKey) => yearsHist.map((_, idx) => {
+          const vals = this.activeSecModels.map((m) => m.historico[gKey][idx]).filter((v) => v !== null);
+          return vals.length ? vals.reduce((a, b) => a + b, 0) : null;
+        });
 
-      mountChart("#chartSecGrades", {
-        chart: { type: "bar", height: 320, toolbar: { show: false }, background: "transparent" },
-        theme: { mode },
-        colors: ["#64748b", "#2563eb", "#0d9488"],
-        plotOptions: { bar: { borderRadius: 5, columnWidth: "58%" } },
-        dataLabels: { enabled: false },
-        series: [
-          { name: "2026 (Real)", data: g26 },
-          { name: "2027 (Proy.)", data: g27 },
-          { name: "2028 (Proy.)", data: g28 }
-        ],
-        xaxis: { categories: ["1.° Grado", "2.° Grado", "3.° Grado", "4.° Grado", "5.° Grado"] },
-        legend: { position: "bottom" }
-      });
+        mountChart("#chartColHistGrades", {
+          chart: { type: "area", height: 320, stacked: true, toolbar: { show: false }, background: "transparent" },
+          theme: { mode },
+          colors: ["#1d4ed8", "#2563eb", "#0d9488", "#d97706", "#dc2626"],
+          stroke: { width: 2, curve: "smooth" },
+          fill: { opacity: 0.35 },
+          series: [
+            { name: "1.° Grado", data: getGradeSeries("g1") },
+            { name: "2.° Grado", data: getGradeSeries("g2") },
+            { name: "3.° Grado", data: getGradeSeries("g3") },
+            { name: "4.° Grado", data: getGradeSeries("g4") },
+            { name: "5.° Grado", data: getGradeSeries("g5") }
+          ],
+          xaxis: { categories: yearsHist },
+          legend: { position: "bottom" }
+        });
 
-      mountChart("#chartSecDropouts", {
-        chart: { type: "bar", height: 320, toolbar: { show: false }, background: "transparent" },
-        theme: { mode },
-        colors: ["#d97706", "#dc2626"],
-        plotOptions: { bar: { borderRadius: 6, columnWidth: "50%", dataLabels: { position: "top" } } },
-        dataLabels: { enabled: true, offsetY: -18, style: { fontSize: "11px" } },
-        series: [
-          { name: "Deserción 2026 → 2027", data: this.activeSecModels.map((m) => m.drop2027) },
-          { name: "Deserción 2027 → 2028", data: this.activeSecModels.map((m) => m.drop2028) }
-        ],
-        xaxis: { categories: this.activeSecModels.map((m) => m.nombreCorto) },
-        legend: { position: "bottom" }
-      });
+        const docSec = yearsHist.map((_, idx) => {
+          const vals = this.activeSecModels.map((m) => m.docentesSeries[idx]).filter((v) => v !== null);
+          return vals.length ? vals.reduce((a, b) => a + b, 0) : null;
+        });
+        const casSec = yearsHist.map((_, idx) => {
+          const mV = this.activeSecModels.map((m) => m.historicoTotal[idx]).filter((v) => v !== null);
+          const sV = this.activeSecModels.map((m) => m.seccionesSeries[idx]).filter((v) => v !== null);
+          return (mV.length && sV.length) ? parseFloat((mV.reduce((a,b)=>a+b,0) / sV.reduce((a,b)=>a+b,0)).toFixed(1)) : null;
+        });
 
-      const docSec = yearsHist.map((_, idx) => {
-        const vals = this.activeSecModels.map((m) => m.docentesSeries[idx]).filter((v) => v !== null);
-        return vals.length ? vals.reduce((a,b) => a + b, 0) : null;
-      });
-      const casSec = yearsHist.map((_, idx) => {
-        const mV = this.activeSecModels.map((m) => m.historicoTotal[idx]).filter((v) => v !== null);
-        const sV = this.activeSecModels.map((m) => m.seccionesSeries[idx]).filter((v) => v !== null);
-        return (mV.length && sV.length) ? parseFloat((mV.reduce((a,b)=>a+b,0) / sV.reduce((a,b)=>a+b,0)).toFixed(1)) : null;
-      });
+        mountChart("#chartColHistResources", {
+          chart: { type: "line", height: 320, toolbar: { show: false }, background: "transparent" },
+          theme: { mode },
+          colors: ["#4f46e5", "#0d9488"],
+          stroke: { width: [0, 3], curve: "smooth" },
+          series: [
+            { name: "Total Docentes Sec.", type: "column", data: docSec },
+            { name: "Alumnos por Sección", type: "line", data: casSec }
+          ],
+          xaxis: { categories: yearsHist },
+          legend: { position: "bottom" }
+        });
 
-      mountChart("#chartSecResources", {
-        chart: { type: "line", height: 320, toolbar: { show: false }, background: "transparent" },
-        theme: { mode },
-        colors: ["#4f46e5", "#0d9488"],
-        stroke: { width: [0, 3], curve: "smooth" },
-        series: [
-          { name: "Total Docentes Sec.", type: "column", data: docSec },
-          { name: "Alumnos por Sección", type: "line", data: casSec }
-        ],
-        xaxis: { categories: yearsHist },
-        legend: { position: "bottom" }
-      });
+        mountChart("#chartColGender2026", {
+          chart: { type: "bar", height: 320, toolbar: { show: false }, background: "transparent" },
+          theme: { mode },
+          colors: ["#2563eb", "#ec4899"],
+          plotOptions: { bar: { borderRadius: 5, columnWidth: "55%" } },
+          series: [
+            { name: "Hombres (2026)", data: this.activeSecModels.map((m) => m.genero2026.totalH) },
+            { name: "Mujeres (2026)", data: this.activeSecModels.map((m) => m.genero2026.totalM) }
+          ],
+          xaxis: { categories: this.activeSecModels.map((m) => m.nombreCorto) },
+          legend: { position: "bottom" }
+        });
+      }
 
-      const sd = this.iestpData.seriesChart;
-      const yearsArtic = [...yearsHist, 2027, 2028, 2029];
-      const egSeries = [...sd.g5Obs.slice(0, 11), sd.egFuture[0], sd.egFuture[1], sd.egFuture[2], null];
-      const ingHistSeries = [...sd.ingHist, null, null, null];
-      const ingProjSeries = [null, null, null, null, null, null, null, null, null, null, null, sd.ingFuture[0], sd.ingFuture[1], sd.ingFuture[2], sd.ingFuture[3]];
+      // 2. Gráficos Tab IESTP NUÑOA
+      if (this.activeTab === "iestp") {
+        const ih = ESCALE_DB.instituto.historico;
+        mountChart("#chartIestpHistCycles", {
+          chart: { type: "bar", height: 320, stacked: true, toolbar: { show: false }, background: "transparent" },
+          theme: { mode },
+          colors: ["#2563eb", "#0d9488", "#d97706"],
+          plotOptions: { bar: { borderRadius: 4, columnWidth: "55%" } },
+          series: [
+            { name: "Ciclo I", data: ih.cicloI },
+            { name: "Ciclo III", data: ih.cicloIII },
+            { name: "Ciclo V", data: ih.cicloV }
+          ],
+          xaxis: { categories: yearsHist },
+          legend: { position: "bottom" }
+        });
 
-      mountChart("#chartIestpArticulation", {
-        chart: { type: "line", height: 330, toolbar: { show: false }, background: "transparent" },
-        theme: { mode },
-        colors: ["#64748b", "#2563eb", "#0d9488"],
-        stroke: { width: [2.5, 3.5, 3.5], dashArray: [0, 0, 6], curve: "smooth" },
-        markers: { size: 4 },
-        series: [
-          { name: "Egresados 5.° Sec. Nuñoa (Año t)", data: egSeries },
-          { name: "Ingresantes Ciclo I IESTP (Real)", data: ingHistSeries },
-          { name: "Ingresantes Ciclo I IESTP (Proy.)", data: ingProjSeries }
-        ],
-        xaxis: { categories: yearsArtic },
-        annotations: {
-          xaxis: [{ x: 2026, borderColor: "#f59e0b", label: { text: "Horizonte Predictivo", style: { color: "#fff", background: "#d97706" } } }]
-        },
-        legend: { position: "bottom" }
-      });
+        const gIestp = ESCALE_DB.instituto.genero2026;
+        mountChart("#chartIestpGender2026", {
+          chart: { type: "bar", height: 320, toolbar: { show: false }, background: "transparent" },
+          theme: { mode },
+          colors: ["#2563eb", "#ec4899"],
+          plotOptions: { bar: { borderRadius: 6, columnWidth: "48%" } },
+          series: [
+            { name: "Hombres (53)", data: [gIestp.cicloI.h, gIestp.cicloIII.h, gIestp.cicloV.h] },
+            { name: "Mujeres (96)", data: [gIestp.cicloI.m, gIestp.cicloIII.m, gIestp.cicloV.m] }
+          ],
+          xaxis: { categories: ["Ciclo I (51)", "Ciclo III (48)", "Ciclo V (50)"] },
+          legend: { position: "bottom" }
+        });
 
-      mountChart("#chartIestpCareers", {
-        chart: { type: "bar", height: 330, stacked: true, toolbar: { show: false }, background: "transparent" },
-        theme: { mode },
-        colors: ["#4f46e5", "#0d9488"],
-        plotOptions: { bar: { borderRadius: 6, columnWidth: "48%" } },
-        dataLabels: { enabled: true, style: { fontSize: "12px", fontWeight: "bold" } },
-        series: [
-          { name: "Contabilidad (Ciclo I)", data: sd.contabSeries },
-          { name: "Computación e Informática / APSTI (Ciclo I)", data: sd.compSeries }
-        ],
-        xaxis: { categories: sd.careersYears },
-        legend: { position: "bottom" }
-      });
+        mountChart("#chartIestpHistResources", {
+          chart: { type: "line", height: 320, toolbar: { show: false }, background: "transparent" },
+          theme: { mode },
+          colors: ["#4f46e5", "#dc2626"],
+          stroke: { width: [0, 3], curve: "smooth" },
+          series: [
+            { name: "Docentes IESTP", type: "column", data: ih.docentes },
+            { name: "Alumnos por Sección", type: "line", data: ih.total.map((t, i) => parseFloat((t / ih.secciones[i]).toFixed(1))) }
+          ],
+          xaxis: { categories: yearsHist },
+          legend: { position: "bottom" }
+        });
+      }
 
-      mountChart("#chartIestpCycles", {
-        chart: { type: "line", height: 320, toolbar: { show: false }, background: "transparent" },
-        theme: { mode },
-        colors: ["#2563eb", "#0d9488", "#d97706", "#dc2626"],
-        stroke: { width: [2.5, 2.5, 2.5, 3], curve: "smooth" },
-        series: [
-          { name: "Ciclo I", type: "column", data: sd.c1All },
-          { name: "Ciclo III", type: "column", data: sd.c3All },
-          { name: "Ciclo V", type: "column", data: sd.c5All },
-          { name: "Docentes IESTP", type: "line", data: sd.docAll }
-        ],
-        xaxis: { categories: sd.cyclesYears },
-        legend: { position: "bottom" }
-      });
+      // 3. Gráficos Submenú PREDICCIÓN COLEGIOS
+      if (this.activeTab === "pred-colegios") {
+        mountChart("#chartPredColTrend", {
+          chart: { type: "line", height: 320, toolbar: { show: false }, background: "transparent" },
+          theme: { mode },
+          colors: palette,
+          stroke: { width: 3, curve: "smooth" },
+          markers: { size: 4 },
+          series: this.activeSecModels.map((m) => ({
+            name: m.nombreCorto,
+            data: [...m.historicoTotal, m.total2027, m.total2028]
+          })),
+          xaxis: { categories: yearsAllSec },
+          annotations: {
+            xaxis: [{ x: 2026, borderColor: "#f59e0b", label: { text: "Proyección", style: { color: "#fff", background: "#d97706" } } }]
+          },
+          legend: { position: "bottom" }
+        });
+
+        const g26 = [0,1,2,3,4].map((i) => this.activeSecModels.reduce((a,b) => a + b.grades2026[i], 0));
+        const g27 = [0,1,2,3,4].map((i) => this.activeSecModels.reduce((a,b) => a + b.grades2027[i], 0));
+        const g28 = [0,1,2,3,4].map((i) => this.activeSecModels.reduce((a,b) => a + b.grades2028[i], 0));
+
+        mountChart("#chartPredColGrades", {
+          chart: { type: "bar", height: 320, toolbar: { show: false }, background: "transparent" },
+          theme: { mode },
+          colors: ["#64748b", "#2563eb", "#0d9488"],
+          plotOptions: { bar: { borderRadius: 5, columnWidth: "58%" } },
+          dataLabels: { enabled: false },
+          series: [
+            { name: "2026 (Real)", data: g26 },
+            { name: "2027 (Proy.)", data: g27 },
+            { name: "2028 (Proy.)", data: g28 }
+          ],
+          xaxis: { categories: ["1.° Grado", "2.° Grado", "3.° Grado", "4.° Grado", "5.° Grado"] },
+          legend: { position: "bottom" }
+        });
+
+        mountChart("#chartPredColDropouts", {
+          chart: { type: "bar", height: 320, toolbar: { show: false }, background: "transparent" },
+          theme: { mode },
+          colors: ["#d97706", "#dc2626"],
+          plotOptions: { bar: { borderRadius: 6, columnWidth: "50%", dataLabels: { position: "top" } } },
+          dataLabels: { enabled: true, offsetY: -18, style: { fontSize: "11px" } },
+          series: [
+            { name: "Deserción 2026 → 2027", data: this.activeSecModels.map((m) => m.drop2027) },
+            { name: "Deserción 2027 → 2028", data: this.activeSecModels.map((m) => m.drop2028) }
+          ],
+          xaxis: { categories: this.activeSecModels.map((m) => m.nombreCorto) },
+          legend: { position: "bottom" }
+        });
+      }
+
+      // 4. Gráficos Submenú PREDICCIÓN IESTP NUÑOA
+      if (this.activeTab === "pred-iestp") {
+        const sd = this.iestpData.seriesChart;
+        const yearsArtic = [...yearsHist, 2027, 2028, 2029];
+        const egSeries = [...sd.g5Obs.slice(0, 11), sd.egFuture[0], sd.egFuture[1], sd.egFuture[2], null];
+        const ingHistSeries = [...sd.ingHist, null, null, null];
+        const ingProjSeries = [null, null, null, null, null, null, null, null, null, null, null, sd.ingFuture[0], sd.ingFuture[1], sd.ingFuture[2], sd.ingFuture[3]];
+
+        mountChart("#chartPredIestpArtic", {
+          chart: { type: "line", height: 330, toolbar: { show: false }, background: "transparent" },
+          theme: { mode },
+          colors: ["#64748b", "#2563eb", "#0d9488"],
+          stroke: { width: [2.5, 3.5, 3.5], dashArray: [0, 0, 6], curve: "smooth" },
+          markers: { size: 4 },
+          series: [
+            { name: "Egresados 5.° Sec. Nuñoa (Año t)", data: egSeries },
+            { name: "Ingresantes Ciclo I IESTP (Real)", data: ingHistSeries },
+            { name: "Ingresantes Ciclo I IESTP (Proy.)", data: ingProjSeries }
+          ],
+          xaxis: { categories: yearsArtic },
+          annotations: {
+            xaxis: [{ x: 2026, borderColor: "#f59e0b", label: { text: "Horizonte Predictivo", style: { color: "#fff", background: "#d97706" } } }]
+          },
+          legend: { position: "bottom" }
+        });
+
+        mountChart("#chartPredIestpCareers", {
+          chart: { type: "bar", height: 330, stacked: true, toolbar: { show: false }, background: "transparent" },
+          theme: { mode },
+          colors: ["#4f46e5", "#0d9488"],
+          plotOptions: { bar: { borderRadius: 6, columnWidth: "48%" } },
+          dataLabels: { enabled: true, style: { fontSize: "12px", fontWeight: "bold" } },
+          series: [
+            { name: "Contabilidad (Ciclo I)", data: sd.contabSeries },
+            { name: "Computación e Informática / APSTI (Ciclo I)", data: sd.compSeries }
+          ],
+          xaxis: { categories: sd.careersYears },
+          legend: { position: "bottom" }
+        });
+      }
     },
 
     exportCSV() {
@@ -508,11 +723,10 @@ function observatorioApp() {
         `"${r.anio}"`, `"${r.baseEgresados}"`, `"${r.conservador}"`, `"${r.basePonderado}"`,
         `"${r.olsOptimista}"`, `"${r.contabilidad}"`, `"${r.computacion}"`, `"${r.totalMatricula}"`
       ].join(","));
-      const csv = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("
-");
+      const csv = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
       const link = document.createElement("a");
       link.setAttribute("href", encodeURI(csv));
-      link.setAttribute("download", `observatorio_integral_nunoa_iestp_${this.scenario}.csv`);
+      link.setAttribute("download", `observatorio_integral_nunoa_${this.scenario}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
